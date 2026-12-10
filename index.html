@@ -173,6 +173,7 @@ const supabaseClient = window.supabase.createClient(
 let allJobs = [];
 
 
+
 async function loadJobs(){
   const status = document.getElementById("status");
   const jobList = document.getElementById("jobList");
@@ -181,11 +182,11 @@ async function loadJobs(){
   jobList.replaceChildren();
 
   try {
-    const {data,error} = await supabaseClient
+    const { data, error } = await supabaseClient
       .from("jobs")
       .select("id,title,company,location,salary,job_type,description")
-      .eq("published",true)
-      .order("id",{ascending:false});
+      .eq("published", true)
+      .order("id", { ascending: false });
 
     if(error) throw error;
 
@@ -202,9 +203,12 @@ async function loadJobs(){
     displayJobs(allJobs);
 
   } catch(error) {
-    console.error("Job loading error:",error);
+    console.error("Job loading error:", error);
     status.textContent =
-      "Unable to load jobs. Please check your Supabase settings.";
+      "Unable to load jobs: " + (error.message || "Please try again.");
+  }
+}
+ ";
   }
 }
  
