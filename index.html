@@ -1,181 +1,369 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>Job Opportunities Hub</title>  <style>  
-*{box-sizing:border-box}  
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#222}  
-header{background:#073b70;color:white;padding:28px 15px;text-align:center}  
-header h1{margin:0;font-size:28px}  
-nav{background:#052c52;padding:14px;text-align:center}  
-nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}  
-.container{max-width:900px;margin:25px auto;padding:15px}  
-.card{background:white;padding:22px;margin-bottom:18px;border-radius:10px;box-shadow:0 2px 8px #ddd}  
-h2{color:#073b70}  
-input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:6px}  
-button,.apply{background:#087bdb;color:white;border:0;padding:13px 20px;border-radius:6px;text-decoration:none;display:inline-block;cursor:pointer}  
-.job{border:1px solid #ddd;padding:18px;border-radius:8px;margin:15px 0}  
-.job h3{color:#073b70;margin-top:0}  
-.job p{line-height:1.6}  
-.muted{color:#666}  
-footer{text-align:center;background:#052c52;color:white;padding:20px}  
-@media(max-width:600px){nav a{display:inline-block;margin:7px}header h1{font-size:24px}}  
-</style>  </head>  <body>  
-<header>  
-<h1>Job Opportunities Hub</h1>  
-<p>Your gateway to new career opportunities</p>  
-</header>  <nav>  
-<a href="#home">Home</a>  
-<a href="#jobs">Available Jobs</a>  
-<a href="#about">About</a>  
-<a href="#apply">Apply</a>  
-</nav>  <div class="container" id="home">  
-<div class="card">  
-<h2>Welcome to Job Opportunities Hub</h2>  
-<p>Discover job vacancies, explore career opportunities and take the next step towards your dream job.</p>  
-</div>  <section id="jobs" class="card">  
-<h2>Latest Job Vacancies</h2>  
-<input type="search" id="search" placeholder="Search by job ID, title or company...">  
-<p id="status" class="muted">Loading job vacancies...</p>  
-<div id="jobList"></div>  
-</section>  <section id="about" class="card">  
-<h2>About Us</h2>  
-<p>Job Opportunities Hub connects job seekers with available employment opportunities. We share vacancies and help applicants find opportunities to apply.</p>  
-</section>  <section id="apply" class="card">  
-<h2>Apply for a Job</h2>  
-<p>Send your application details through our email.</p>  
-<form id="applicationForm">  
-<input name="name" placeholder="Your Full Name" required>  
-<input type="email" name="email" placeholder="Your Email Address" required>  
-<input name="phone" placeholder="Your Phone Number" required>  
-<input name="job" placeholder="Job You Are Applying For" required>  
-<textarea name="message" placeholder="Tell us about yourself"></textarea>  
-<button type="submit">Submit Application</button>  
-</form>  
-</section>  
-</div>  <footer>  
-<p>© 2026 Job Opportunities Hub. All rights reserved.</p>  
-<p>Contact: jobconnect220@gmail.com</p>  
-</footer>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script>  
-const SUPABASE_URL = "https://lqgkrhpjtqbazhuailio.supabase.co";  
-  
-// Replace this placeholder with your Supabase PUBLISHABLE key  
-const SUPABASE_KEY = "sb_publishable_zSBDs4k7lnYS8sHk3OEOIQ_TihMZ-Qg";  
-  
-const supabaseClient = window.supabase.createClient(  
-  SUPABASE_URL,  
-  SUPABASE_KEY  
-);  
-  
-let allJobs = [];  
-  
-async function loadJobs(){  
-  const status = document.getElementById("status");  
-  const jobList = document.getElementById("jobList");  
-  
-  status.textContent = "Loading job vacancies...";  
-  jobList.replaceChildren();  
-  
-  try {  
-    const {data,error} = await supabaseClient  
-      .from("jobs")  
-      .select("id,title,company,location,salary,job_type,description")  
-      .eq("published",true)  
-      .order("id",{ascending:false});  
-  
-    if(error) throw error;  
-  
-    allJobs = data || [];  
-  
-    if(allJobs.length === 0){  
-      status.textContent = "No job vacancies available right now. Please check back later.";  
-      return;  
-    }  
-  
-    status.textContent = allJobs.length + " job vacancy/vacancies available.";  
-    displayJobs(allJobs);  
-  
-  } catch(error) {  
-    console.error("Job loading error:",error);  
-    status.textContent = "Unable to load jobs. Please check your Supabase settings.";  
-  }  
-}  
-  
-function displayJobs(jobs){  
-  const jobList = document.getElementById("jobList");  
-  jobList.replaceChildren();  
-  
-  if(jobs.length === 0){  
-    const message = document.createElement("p");  
-    message.textContent = "No matching jobs found.";  
-    jobList.appendChild(message);  
-    return;  
-  }  
-  
-  jobs.forEach(job=>{  
-    const card = document.createElement("div");  
-    card.className = "job";  
-  
-    const title = document.createElement("h3");  
-    title.textContent = job.title || "Job vacancy";  
-  
-    const details = document.createElement("p");  
-    details.textContent = "Company: " + (job.company || "Not specified") +  
-      " | Location: " + (job.location || "Not specified");  
-  
-    const salary = document.createElement("p");  
-    salary.textContent = "Salary: " + (job.salary || "Not specified");  
-  
-    const type = document.createElement("p");  
-    type.textContent = "Job Type: " + (job.job_type || "Not specified");  
-  
-    const description = document.createElement("p");  
-    description.textContent = job.description || "Contact us for more information.";  
-  
-    const id = document.createElement("p");  
-    id.className = "muted";  
-    id.textContent = "Job ID: " + job.id;  
-  
-    const apply = document.createElement("a");  
-    apply.className = "apply";  
-    apply.href = "mailto:jobconnect220@gmail.com?subject=" +  
-      encodeURIComponent("Application for " + (job.title || "Job vacancy"));  
-    apply.textContent = "Apply for this Job";  
-  
-    card.append(title,details,salary,type,description,id,apply);  
-    jobList.appendChild(card);  
-  });  
-}  
-  
-document.getElementById("search").addEventListener("input",function(){  
-  const term = this.value.toLowerCase().trim();  
-  
-  const filtered = allJobs.filter(job=>  
-    String(job.id).toLowerCase().includes(term) ||  
-    (job.title || "").toLowerCase().includes(term) ||  
-    (job.company || "").toLowerCase().includes(term)  
-  );  
-  
-  displayJobs(filtered);  
-});  
-  
-document.getElementById("applicationForm").addEventListener("submit",function(event){  
-  event.preventDefault();  
-  
-  const form = new FormData(this);  
-  const subject = "Job Application: " + form.get("job");  
-  
-  const body =  
-    "Full Name: " + form.get("name") + "\n" +  
-    "Email: " + form.get("email") + "\n" +  
-    "Phone: " + form.get("phone") + "\n" +  
-    "Job: " + form.get("job") + "\n" +  
-    "Message: " + form.get("message");  
-  
-  window.location.href = "mailto:jobconnect220@gmail.com?subject=" +  
-    encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);  
-});  
-  
-loadJobs();  
-</script>  </body>  
-</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Opportunities Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#222}
+header{background:#073b70;color:white;padding:28px 15px;text-align:center}
+header h1{margin:0;font-size:28px}
+nav{background:#052c52;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+h2{color:#073b70}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:6px}
+button,.apply{background:#087bdb;color:white;border:0;padding:13px 20px;border-radius:6px;text-decoration:none;display:inline-block;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.job{border:1px solid #ddd;padding:18px;border-radius:8px;margin:15px 0}
+.job h3{color:#073b70;margin-top:0}
+.job p{line-height:1.6}
+.muted{color:#666;font-size:14px}
+footer{text-align:center;background:#052c52;color:white;padding:20px}
+.file-label{display:block;font-weight:bold;margin-top:14px}
+.notice{background:#fff5dc;padding:12px;border-radius:6px;font-size:14px}
+.success{color:green}
+.error{color:#b00020}
+@media(max-width:600px){
+ nav a{display:inline-block;margin:7px}
+ header h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Job Opportunities Hub</h1>
+<p>Your gateway to new career opportunities</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#jobs">Available Jobs</a>
+<a href="#about">About</a>
+<a href="#apply">Apply</a>
+</nav>
+
+<div class="container" id="home">
+
+<div class="card">
+<h2>Welcome to Job Opportunities Hub</h2>
+<p>Discover job vacancies, explore career opportunities and take the next step towards your dream job.</p>
+</div>
+
+<section id="jobs" class="card">
+<h2>Latest Job Vacancies</h2>
+<input type="search" id="search" placeholder="Search by job ID, title or company...">
+<p id="status" class="muted">Loading job vacancies...</p>
+<div id="jobList"></div>
+</section>
+
+<section id="about" class="card">
+<h2>About Us</h2>
+<p>Job Opportunities Hub connects job seekers with available employment opportunities. We share vacancies and help applicants find opportunities to apply.</p>
+</section>
+
+<section id="apply" class="card">
+<h2>Apply for a Job</h2>
+<p>Complete the form below and upload the documents requested for your application.</p>
+
+<div class="notice">
+<strong>Important:</strong> Only upload genuine documents. Some documents may not be required for every job or visa application. Maximum file size is 10MB per document.
+</div>
+
+<form id="applicationForm">
+
+<label class="file-label">Full Name *</label>
+<input name="name" placeholder="Your Full Name" required>
+
+<label class="file-label">Email Address *</label>
+<input type="email" name="email" placeholder="Your Email Address" required>
+
+<label class="file-label">Phone / WhatsApp Number *</label>
+<input name="phone" placeholder="Include country code" required>
+
+<label class="file-label">Nationality *</label>
+<input name="nationality" placeholder="Your Nationality" required>
+
+<label class="file-label">Country of Residence *</label>
+<input name="country" placeholder="Where you currently live" required>
+
+<label class="file-label">Job You Are Applying For *</label>
+<input name="job" placeholder="Job title" required>
+
+<label class="file-label">Years of Work Experience *</label>
+<input name="experience" placeholder="e.g. 3 years" required>
+
+<label class="file-label">Tell us about yourself</label>
+<textarea name="message" rows="4" placeholder="Your experience, skills and other information"></textarea>
+
+<h3>Upload Your Documents</h3>
+
+<label class="file-label">International Passport</label>
+<input type="file" name="passport" accept=".pdf,.jpg,.jpeg,.png">
+
+<label class="file-label">Updated CV / Resume *</label>
+<input type="file" name="cv" accept=".pdf,.doc,.docx" required>
+
+<label class="file-label">Educational Certificates</label>
+<input type="file" name="education" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+
+<label class="file-label">Professional Qualifications</label>
+<input type="file" name="professional" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+
+<label class="file-label">Work Experience Certificates</label>
+<input type="file" name="work" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+
+<label class="file-label">Passport Photograph</label>
+<input type="file" name="photo" accept=".jpg,.jpeg,.png">
+
+<label class="file-label">Police Clearance (if required)</label>
+<input type="file" name="police" accept=".pdf,.jpg,.jpeg,.png">
+
+<label class="file-label">Medical Fitness Certificate (if required)</label>
+<input type="file" name="medical" accept=".pdf,.jpg,.jpeg,.png">
+
+<label class="file-label">How would you prefer to receive application updates?</label>
+<select name="notification" required>
+<option value="">Choose notification preference</option>
+<option value="WhatsApp">WhatsApp</option>
+<option value="Gmail">Gmail</option>
+<option value="Both">Both WhatsApp and Gmail</option>
+</select>
+
+<p class="muted">
+Your notification preference will be saved with your application. Automatic messages will require notification services to be connected.
+</p>
+
+<label style="display:flex;gap:10px;align-items:flex-start;margin:15px 0">
+<input type="checkbox" name="consent" required style="width:auto;margin-top:3px">
+<span>I consent to Job Opportunities Hub securely storing and using my application details and uploaded documents for recruitment purposes. *</span>
+</label>
+
+<button type="submit" id="submitButton">Submit Application</button>
+
+<p id="applicationStatus" class="muted" aria-live="polite"></p>
+
+</form>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Job Opportunities Hub. All rights reserved.</p>
+<p>Contact: jobconnect220@gmail.com</p>
+<p>WhatsApp: +63965 614 7626</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://lqgkrhpjtqbazhuailio.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zSBDs4k7lnYS8sHk3OEOIQ_TihMZ-Qg";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allJobs = [];
+
+async function loadJobs(){
+  const status = document.getElementById("status");
+  const jobList = document.getElementById("jobList");
+
+  status.textContent = "Loading job vacancies...";
+  jobList.replaceChildren();
+
+  try {
+    const {data,error} = await supabaseClient
+      .from("jobs")
+      .select("id,title,company,location,salary,job_type,description")
+      .eq("published",true)
+      .order("id",{ascending:false});
+
+    if(error) throw error;
+
+    allJobs = data || [];
+
+    if(allJobs.length === 0){
+      status.textContent = "No job vacancies available right now. Please check back later.";
+      return;
+    }
+
+    status.textContent = allJobs.length + " job vacancy/vacancies available.";
+    displayJobs(allJobs);
+
+  } catch(error) {
+    console.error("Job loading error:",error);
+    status.textContent = "Unable to load jobs. Please check your Supabase settings.";
+  }
+}
+
+function displayJobs(jobs){
+  const jobList = document.getElementById("jobList");
+  jobList.replaceChildren();
+
+  if(jobs.length === 0){
+    const message = document.createElement("p");
+    message.textContent = "No matching jobs found.";
+    jobList.appendChild(message);
+    return;
+  }
+
+  jobs.forEach(job=>{
+    const card = document.createElement("div");
+    card.className = "job";
+
+    const title = document.createElement("h3");
+    title.textContent = job.title || "Job vacancy";
+
+    const details = document.createElement("p");
+    details.textContent = "Company: " + (job.company || "Not specified") +
+      " | Location: " + (job.location || "Not specified");
+
+    const salary = document.createElement("p");
+    salary.textContent = "Salary: " + (job.salary || "Not specified");
+
+    const type = document.createElement("p");
+    type.textContent = "Job Type: " + (job.job_type || "Not specified");
+
+    const description = document.createElement("p");
+    description.textContent = job.description || "Contact us for more information.";
+
+    const id = document.createElement("p");
+    id.className = "muted";
+    id.textContent = "Job ID: " + job.id;
+
+    const apply = document.createElement("a");
+    apply.className = "apply";
+    apply.href = "#apply";
+    apply.textContent = "Apply for this Job";
+    apply.addEventListener("click",()=>{
+      document.querySelector('[name="job"]').value = job.title || "";
+    });
+
+    card.append(title,details,salary,type,description,id,apply);
+    jobList.appendChild(card);
+  });
+}
+
+document.getElementById("search").addEventListener("input",function(){
+  const term = this.value.toLowerCase().trim();
+
+  const filtered = allJobs.filter(job=>
+    String(job.id).toLowerCase().includes(term) ||
+    (job.title || "").toLowerCase().includes(term) ||
+    (job.company || "").toLowerCase().includes(term)
+  );
+
+  displayJobs(filtered);
+});
+
+const applicationForm = document.getElementById("applicationForm");
+
+applicationForm.addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const button = document.getElementById("submitButton");
+  const status = document.getElementById("applicationStatus");
+
+  if(!this.reportValidity()) return;
+
+  const form = new FormData(this);
+  const uploadedDocuments = [];
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  status.className = "muted";
+  status.textContent = "Uploading documents securely. Please wait...";
+
+  try {
+    const documentFields = [
+      ["passport","International Passport"],
+      ["cv","CV / Resume"],
+      ["education","Educational Certificates"],
+      ["professional","Professional Qualifications"],
+      ["work","Work Experience Certificates"],
+      ["photo","Passport Photograph"],
+      ["police","Police Clearance"],
+      ["medical","Medical Fitness Certificate"]
+    ];
+
+    for(const [field,label] of documentFields){
+      const file = form.get(field);
+
+      if(!file || file.size === 0) continue;
+
+      if(file.size > 10 * 1024 * 1024){
+        throw new Error(label + " exceeds the 10MB file limit.");
+      }
+
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const filePath = crypto.randomUUID() + "/" +
+        field + "_" + safeName;
+
+      const {error:uploadError} = await supabaseClient
+        .storage
+        .from("applicant-documents")
+        .upload(filePath,file,{
+          cacheControl:"3600",
+          upsert:false
+        });
+
+      if(uploadError) throw uploadError;
+
+      uploadedDocuments.push({
+        document_type:label,
+        file_path:filePath,
+        original_name:file.name
+      });
+    }
+
+    status.textContent = "Saving your application...";
+
+    const application = {
+      full_name:form.get("name"),
+      email:form.get("email"),
+      phone:form.get("phone"),
+      nationality:form.get("nationality"),
+      country_of_residence:form.get("country"),
+      job_title:form.get("job"),
+      years_experience:form.get("experience"),
+      cover_letter:form.get("message") || "",
+      notification_preference:form.get("notification"),
+      documents:uploadedDocuments,
+      cv_url:uploadedDocuments.find(d=>d.document_type === "CV / Resume")?.file_path || null,
+      privacy_consent:true
+    };
+
+    const {error:insertError} = await supabaseClient
+      .from("applications")
+      .insert([application]);
+
+    if(insertError) throw insertError;
+
+    status.className = "success";
+    status.textContent = "Your application has been submitted successfully. Thank you for applying!";
+
+    applicationForm.reset();
+
+  } catch(error) {
+    console.error("Application submission error:",error);
+    status.className = "error";
+    status.textContent = "Submission failed: " + (error.message || "Please try again later.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Application";
+  }
+});
+
+loadJobs();
+</script>
+
+</body>
+  </html>
