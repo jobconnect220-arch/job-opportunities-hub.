@@ -172,9 +172,9 @@ const supabaseClient = window.supabase.createClient(
 
 let allJobs = [];
 
+
 async function loadJobs(){
-  const status = document.g
-   loadJobs();
+  const status = document.getElementById("status");
   const jobList = document.getElementById("jobList");
 
   status.textContent = "Loading job vacancies...";
@@ -192,16 +192,22 @@ async function loadJobs(){
     allJobs = data || [];
 
     if(allJobs.length === 0){
-      status.textContent = "No job vacancies available right now. Please check back later.";
+      status.textContent = "No job vacancies available right now.";
       return;
     }
 
-    status.textContent = allJobs.length + " job vacancy/vacancies available.";
+    status.textContent =
+      allJobs.length + " job vacancy/vacancies available.";
+
     displayJobs(allJobs);
 
   } catch(error) {
     console.error("Job loading error:",error);
-    status.textContent = "Unable to load jobs. Please check your Supabase settings.";
+    status.textContent =
+      "Unable to load jobs. Please check your Supabase settings.";
+  }
+}
+ 
   }
 }
 
