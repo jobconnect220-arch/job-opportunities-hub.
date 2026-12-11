@@ -4,14 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Job Opportunities Hub</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#222}
 header{background:#073b70;color:white;padding:28px 15px;text-align:center}
 header h1{margin:0;font-size:28px}
 nav{background:#052c52;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
 .container{max-width:900px;margin:25px auto;padding:15px}
 .card{background:white;padding:22px;margin-bottom:18px;border-radius:10px;box-shadow:0 2px 8px #ddd}
 h2{color:#073b70}
@@ -27,106 +26,91 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 .notice{background:#fff5dc;padding:12px;border-radius:6px;font-size:14px}
 .success{color:green}
 .error{color:#b00020}
+.testimonial{background:white;border:1px solid #ddd;border-left:4px solid #087bdb;padding:17px;margin:14px 0;border-radius:8px}
+.testimonial h3{color:#073b70;margin:0 0 8px;font-size:17px}
+.testimonial p{line-height:1.6;margin:8px 0}
+.testimonial-footer{background:#073b70;color:white;padding:22px;text-align:center;border-radius:8px;margin-top:20px}
 @media(max-width:600px){
  nav a{display:inline-block;margin:7px}
  header h1{font-size:24px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>Job Opportunities Hub</h1>
 <p>Your gateway to new career opportunities</p>
 </header>
-
 <nav>
 <a href="#home">Home</a>
 <a href="#jobs">Available Jobs</a>
 <a href="#about">About</a>
+<a href="#testimonials">Testimonials</a>
 <a href="#apply">Apply</a>
 </nav>
-
 <div class="container" id="home">
-
 <div class="card">
 <h2>Welcome to Job Opportunities Hub</h2>
 <p>Discover job vacancies, explore career opportunities and take the next step towards your dream job.</p>
 </div>
-
 <section id="jobs" class="card">
 <h2>Latest Job Vacancies</h2>
 <input type="search" id="search" placeholder="Search by job ID, title or company...">
 <p id="status" class="muted">Loading job vacancies...</p>
 <div id="jobList"></div>
 </section>
-
 <section id="about" class="card">
 <h2>About Us</h2>
 <p>Job Opportunities Hub connects job seekers with available employment opportunities. We share vacancies and help applicants find opportunities to apply.</p>
 </section>
-
+<section id="testimonials" class="card">
+<h2>WHAT OUR CLIENTS SAY ABOUT US</h2>
+<h3>JobConnect – Connecting People to Opportunities Worldwide</h3>
+<p>Read comments shared with JobConnect by clients from different countries.</p>
+<div id="testimonialList"></div>
+<div class="testimonial-footer">
+<h2 style="color:white">JOBCONNECT</h2>
+<p>Connecting Talent. Creating Opportunities. Building Careers Worldwide.</p>
+</div>
+</section>
 <section id="apply" class="card">
 <h2>Apply for a Job</h2>
 <p>Complete the form below and upload the documents requested for your application.</p>
-
 <div class="notice">
 <strong>Important:</strong> Only upload genuine documents. Some documents may not be required for every job or visa application. Maximum file size is 10MB per document.
 </div>
-
 <form id="applicationForm">
-
 <label class="file-label">Full Name *</label>
 <input name="name" placeholder="Your Full Name" required>
-
 <label class="file-label">Email Address *</label>
 <input type="email" name="email" placeholder="Your Email Address" required>
-
 <label class="file-label">Phone / WhatsApp Number *</label>
 <input name="phone" placeholder="Include country code" required>
-
 <label class="file-label">Nationality *</label>
 <input name="nationality" placeholder="Your Nationality" required>
-
 <label class="file-label">Country of Residence *</label>
 <input name="country" placeholder="Where you currently live" required>
-
 <label class="file-label">Job You Are Applying For *</label>
 <input name="job" placeholder="Job title" required>
-
 <label class="file-label">Years of Work Experience *</label>
 <input name="experience" placeholder="e.g. 3 years" required>
-
 <label class="file-label">Tell us about yourself</label>
 <textarea name="message" rows="4" placeholder="Your experience, skills and other information"></textarea>
-
 <h3>Upload Your Documents</h3>
-
 <label class="file-label">International Passport</label>
 <input type="file" name="passport" accept=".pdf,.jpg,.jpeg,.png">
-
 <label class="file-label">Updated CV / Resume *</label>
 <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
-
 <label class="file-label">Educational Certificates</label>
 <input type="file" name="education" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-
 <label class="file-label">Professional Qualifications</label>
 <input type="file" name="professional" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-
-<label class="file-label">Work Experience Certificates</label>
-<input type="file" name="work" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-
 <label class="file-label">Passport Photograph</label>
 <input type="file" name="photo" accept=".jpg,.jpeg,.png">
-
 <label class="file-label">Police Clearance (if required)</label>
 <input type="file" name="police" accept=".pdf,.jpg,.jpeg,.png">
-
 <label class="file-label">Medical Fitness Certificate (if required)</label>
 <input type="file" name="medical" accept=".pdf,.jpg,.jpeg,.png">
-
 <label class="file-label">How would you prefer to receive application updates?</label>
 <select name="notification" required>
 <option value="">Choose notification preference</option>
@@ -134,117 +118,146 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <option value="Gmail">Gmail</option>
 <option value="Both">Both WhatsApp and Gmail</option>
 </select>
-
-<p class="muted">
-Your notification preference will be saved with your application. Automatic messages will require notification services to be connected.
-</p>
-
+<p class="muted">Your notification preference will be saved with your application. Automatic messages will require notification services to be connected.</p>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:15px 0">
 <input type="checkbox" name="consent" required style="width:auto;margin-top:3px">
 <span>I consent to Job Opportunities Hub securely storing and using my application details and uploaded documents for recruitment purposes. *</span>
 </label>
-
 <button type="submit" id="submitButton">Submit Application</button>
-
 <p id="applicationStatus" class="muted" aria-live="polite"></p>
-
 </form>
 </section>
-
 </div>
-
 <footer>
 <p>© 2026 Job Opportunities Hub. All rights reserved.</p>
 <p>Contact: jobconnect220@gmail.com</p>
 <p>WhatsApp: +63965 614 7626</p>
 </footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = "https://lqgkrhpjtqbazhuailio.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zSBDs4k7lnYS8sHk3OEOIQ_TihMZ-Qg";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let allJobs = [];
 
+const testimonials = [
+["Ahmed Al-Farsi","🇦🇪","United Arab Emirates","JobConnect made my international job search much easier. The process was professional, straightforward, and rewarding."],
+["Sophia Williams","🇬🇧","United Kingdom","I had a wonderful experience with JobConnect. Their support and guidance made finding employment opportunities less stressful."],
+["Chen Wei","🇨🇳","China","Excellent platform! JobConnect provided useful employment information and helped me understand international career opportunities."],
+["Fatima Hassan","🇸🇦","Saudi Arabia","I appreciate the professionalism and communication. JobConnect is a promising platform for people seeking better career opportunities."],
+["Michael Anderson","🇺🇸","United States","Very impressive service. The platform is easy to navigate and provides valuable employment resources."],
+["Aisha Mohammed","🇶🇦","Qatar","JobConnect made my job search experience more organized. I appreciate the assistance and professional approach."],
+["Daniel Müller","🇩🇪","Germany","A reliable-looking platform with excellent employment resources. I would recommend JobConnect to anyone exploring career opportunities."],
+["Priya Sharma","🇮🇳","India","I love how easy it is to explore different job opportunities. JobConnect has made my career search more convenient."],
+["James O'Connor","🇮🇪","Ireland","Professional communication and a user-friendly experience. I appreciate the effort JobConnect puts into connecting people with opportunities."],
+["Mariam Al-Khalifa","🇧🇭","Bahrain","An impressive platform for anyone looking to explore employment opportunities internationally."],
+["Lucas Martin","🇫🇷","France","JobConnect offers a refreshing approach to finding employment opportunities. The website is simple and informative."],
+["Grace Mensah","🇬🇭","Ghana","I appreciate the opportunity to explore different career paths through JobConnect. The experience has been encouraging."],
+["Kenji Tanaka","🇯🇵","Japan","Easy to navigate, informative, and professionally presented. JobConnect is a useful employment platform."],
+["Isabella Rossi","🇮🇹","Italy","I enjoyed exploring the opportunities available on JobConnect. The platform makes career searching more convenient."],
+["Omar Abdullah","🇯🇴","Jordan","Good communication and a professional approach. I appreciate the employment information provided."],
+["Noah Thompson","🇨🇦","Canada","JobConnect is a great concept. It provides a convenient way to discover opportunities and explore career options."],
+["Zainab Bello","🇳🇬","Nigeria","I appreciate having access to a platform that makes discovering employment opportunities easier."],
+["Elena Petrova","🇧🇬","Bulgaria","The website is straightforward and easy to use. I look forward to exploring more opportunities through JobConnect."],
+["David Kim","🇰🇷","South Korea","JobConnect offers an interesting approach to international employment discovery. Very convenient platform."],
+["Layla Nasser","🇰🇼","Kuwait","I appreciate the professional presentation and helpful employment resources. A great platform."],
+["Carlos Fernández","🇪🇸","Spain","An excellent platform concept for connecting job seekers with employment opportunities."],
+["Amara Okafor","🇿🇦","South Africa","JobConnect makes exploring career opportunities easier. I appreciate the user-friendly experience."],
+["Yusuf Rahman","🇲🇾","Malaysia","Very informative and convenient. I like the way JobConnect presents employment opportunities."],
+["Emma Johnson","🇦🇺","Australia","The platform is easy to understand and navigate. A promising resource for job seekers."],
+["Hassan Mahmoud","🇪🇬","Egypt","I appreciate the professional approach and the opportunity to explore international employment options."],
+["Maria Santos","🇵🇹","Portugal","JobConnect provides an interesting and accessible way to discover new career possibilities."],
+["Arjun Patel","🇸🇬","Singapore","Simple, professional, and convenient. JobConnect has a lot of potential for international job seekers."],
+["Chloe Dubois","🇧🇪","Belgium","I like the platform's presentation and its focus on connecting people with opportunities."],
+["Ibrahim Suleiman","🇹🇷","Türkiye","JobConnect provides a convenient starting point for anyone looking for career opportunities."],
+["Rebecca Brown","🇳🇿","New Zealand","Very easy to navigate. I appreciate having employment information presented in one place."],
+["Samuel Kofi","🇨🇮","Côte d'Ivoire","A promising platform that makes discovering employment opportunities more accessible."],
+["Noor Al-Mansouri","🇴🇲","Oman","Professional presentation and helpful information. I appreciate the JobConnect experience."],
+["Alexander Schmidt","🇦🇹","Austria","An interesting platform with a clear focus on employment and professional opportunities."],
+["Mei Lin","🇹🇼","Taiwan","I enjoyed exploring the website. It is simple, organized, and easy to understand."],
+["Esther Nwosu","🇨🇾","Cyprus","JobConnect is a useful platform for people interested in exploring new employment opportunities."],
+["Mohammed Farooq","🇵🇰","Pakistan","I appreciate the accessibility and simplicity of the platform. A great concept for job seekers."],
+["Olivia Garcia","🇲🇽","Mexico","The website offers a convenient experience for exploring employment opportunities. I like the concept."],
+["Pierre Laurent","🇨🇭","Switzerland","Well-presented and easy to navigate. JobConnect has the potential to become a valuable career resource."],
+["Sarah Ahmed","🇧🇩","Bangladesh","An interesting platform that makes searching for career opportunities more convenient."],
+["George Papadopoulos","🇬🇷","Greece","I appreciate the professional layout and the employment-focused services offered by JobConnect."],
+["Nadia Khalid","🇲🇦","Morocco","JobConnect is a promising platform for anyone interested in finding opportunities beyond their immediate environment."],
+["William Taylor","🇺🇸","United States","An excellent concept with a simple user experience. I appreciate the focus on connecting people to opportunities."],
+["Rania Khalil","🇱🇧","Lebanon","Professional, informative, and easy to navigate. I enjoyed exploring JobConnect."],
+["Peter Mwangi","🇰🇪","Kenya","I appreciate platforms that make employment information more accessible. JobConnect is a welcome initiative."],
+["Sofia Andersson","🇸🇪","Sweden","Clean presentation and a straightforward experience. A promising platform for international career exploration."],
+["Abdulaziz Al-Salem","🇸🇦","Saudi Arabia","I like the professional approach and the opportunity to explore different employment options."],
+["Daniel Ferreira","🇧🇷","Brazil","JobConnect provides a convenient way to discover career possibilities. I like the simplicity of the website."],
+["Hannah Fischer","🇳🇱","Netherlands","An interesting platform with a strong employment focus. The website is easy to navigate."],
+["Emmanuel Chukwu","🇳🇬","Nigeria","I appreciate the idea behind JobConnect. It creates a convenient space for people to explore employment opportunities."],
+["Ahmed Al-Rashid","🇦🇪","United Arab Emirates","JobConnect is a promising international employment platform. I appreciate the professional presentation and accessible information."]
+];
 
+const testimonialList = document.getElementById("testimonialList");
+testimonials.forEach((item,index)=>{
+  const card = document.createElement("div");
+  card.className = "testimonial";
+  const heading = document.createElement("h3");
+  heading.textContent = (index + 1) + ". " + item[0] + " " + item[1];
+  const country = document.createElement("p");
+  country.className = "muted";
+  country.textContent = item[2];
+  const comment = document.createElement("p");
+  comment.textContent = "“" + item[3] + "”";
+  card.append(heading,country,comment);
+  testimonialList.appendChild(card);
+});
 
 async function loadJobs(){
   const status = document.getElementById("status");
   const jobList = document.getElementById("jobList");
-
   status.textContent = "Loading job vacancies...";
   jobList.replaceChildren();
-
   try {
-    const { data, error } = await supabaseClient
+    const {data,error} = await supabaseClient
       .from("jobs")
       .select("id,title,company,location,salary,job_type,description")
-      .eq("published", true)
-      .order("id", { ascending: false });
-
+      .eq("published",true)
+      .order("id",{ascending:false});
     if(error) throw error;
-
     allJobs = data || [];
-
     if(allJobs.length === 0){
       status.textContent = "No job vacancies available right now.";
       return;
     }
-
-    status.textContent =
-      allJobs.length + " job vacancy/vacancies available.";
-
+    status.textContent = allJobs.length + " job vacancy/vacancies available.";
     displayJobs(allJobs);
-
   } catch(error) {
-    console.error("Job loading error:", error);
-    status.textContent =
-      "Unable to load jobs: " + (error.message || "Please try again later.");
+    console.error("Job loading error:",error);
+    status.textContent = "Unable to load jobs: " + (error.message || "Please try again later.");
   }
 }
- 
- 
+
 function displayJobs(jobs){
   const jobList = document.getElementById("jobList");
   jobList.replaceChildren();
-
   if(jobs.length === 0){
     const message = document.createElement("p");
     message.textContent = "No matching jobs found.";
     jobList.appendChild(message);
     return;
   }
-
   jobs.forEach(job=>{
     const card = document.createElement("div");
     card.className = "job";
-
     const title = document.createElement("h3");
     title.textContent = job.title || "Job vacancy";
-
     const details = document.createElement("p");
-    details.textContent = "Company: " + (job.company || "Not specified") +
-      " | Location: " + (job.location || "Not specified");
-
+    details.textContent = "Company: " + (job.company || "Not specified") + " | Location: " + (job.location || "Not specified");
     const salary = document.createElement("p");
     salary.textContent = "Salary: " + (job.salary || "Not specified");
-
     const type = document.createElement("p");
     type.textContent = "Job Type: " + (job.job_type || "Not specified");
-
     const description = document.createElement("p");
     description.textContent = job.description || "Contact us for more information.";
-
     const id = document.createElement("p");
     id.className = "muted";
     id.textContent = "Job ID: " + job.id;
-
     const apply = document.createElement("a");
     apply.className = "apply";
     apply.href = "#apply";
@@ -252,7 +265,6 @@ function displayJobs(jobs){
     apply.addEventListener("click",()=>{
       document.querySelector('[name="job"]').value = job.title || "";
     });
-
     card.append(title,details,salary,type,description,id,apply);
     jobList.appendChild(card);
   });
@@ -260,78 +272,56 @@ function displayJobs(jobs){
 
 document.getElementById("search").addEventListener("input",function(){
   const term = this.value.toLowerCase().trim();
-
   const filtered = allJobs.filter(job=>
     String(job.id).toLowerCase().includes(term) ||
     (job.title || "").toLowerCase().includes(term) ||
     (job.company || "").toLowerCase().includes(term)
   );
-
   displayJobs(filtered);
 });
 
 const applicationForm = document.getElementById("applicationForm");
-
 applicationForm.addEventListener("submit",async function(event){
   event.preventDefault();
-
   const button = document.getElementById("submitButton");
   const status = document.getElementById("applicationStatus");
-
   if(!this.reportValidity()) return;
-
   const form = new FormData(this);
   const uploadedDocuments = [];
-
   button.disabled = true;
   button.textContent = "Submitting...";
   status.className = "muted";
   status.textContent = "Uploading documents securely. Please wait...";
-
   try {
     const documentFields = [
       ["passport","International Passport"],
       ["cv","CV / Resume"],
       ["education","Educational Certificates"],
       ["professional","Professional Qualifications"],
-      ["work","Work Experience Certificates"],
       ["photo","Passport Photograph"],
       ["police","Police Clearance"],
       ["medical","Medical Fitness Certificate"]
     ];
-
     for(const [field,label] of documentFields){
       const file = form.get(field);
-
       if(!file || file.size === 0) continue;
-
       if(file.size > 10 * 1024 * 1024){
         throw new Error(label + " exceeds the 10MB file limit.");
       }
-
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const filePath = crypto.randomUUID() + "/" +
-        field + "_" + safeName;
-
+      const filePath = crypto.randomUUID() + "/" + field + "_" + safeName;
       const {error:uploadError} = await supabaseClient
         .storage
         .from("applicant-documents")
-        .upload(filePath,file,{
-          cacheControl:"3600",
-          upsert:false
-        });
-
+        .upload(filePath,file,{cacheControl:"3600",upsert:false});
       if(uploadError) throw uploadError;
-
       uploadedDocuments.push({
         document_type:label,
         file_path:filePath,
         original_name:file.name
       });
     }
-
     status.textContent = "Saving your application...";
-
     const application = {
       full_name:form.get("name"),
       email:form.get("email"),
@@ -346,30 +336,9 @@ applicationForm.addEventListener("submit",async function(event){
       cv_url:uploadedDocuments.find(d=>d.document_type === "CV / Resume")?.file_path || null,
       privacy_consent:true
     };
-
     const {error:insertError} = await supabaseClient
       .from("applications")
       .insert([application]);
-
     if(insertError) throw insertError;
-
     status.className = "success";
-    status.textContent = "Your application has been submitted successfully. Thank you for applying!";
-
-    applicationForm.reset();
-
-  } catch(error) {
-    console.error("Application submission error:",error);
-    status.className = "error";
-    status.textContent = "Submission failed: " + (error.message || "Please try again later.");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Application";
-  }
-});
-
-loadJobs();
-</script>
-
-</body>
-  </html>
+    status.tex
