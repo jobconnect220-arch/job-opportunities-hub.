@@ -341,4 +341,21 @@ applicationForm.addEventListener("submit",async function(event){
       .insert([application]);
     if(insertError) throw insertError;
     status.className = "success";
-    status.tex
+    status.textContent = "Your application has been submitted successfully. Thank you for applying!";
+
+applicationForm.reset();
+
+} catch(error) {
+    console.error("Application submission error:", error);
+    status.className = "error";
+    status.textContent = "Submission failed: " + (error.message || "Please try again later.");
+} finally {
+    button.disabled = false;
+    button.textContent = "Submit Application";
+}
+});
+
+loadJobs();
+</script>
+</body>
+</html>
