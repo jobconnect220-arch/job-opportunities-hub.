@@ -133,12 +133,31 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <p>Contact: jobconnect220@gmail.com</p>
 <p>WhatsApp: +63965 614 7626</p>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('status').textContent='The job service library could not load. Check your internet connection and refresh the page.'"></script>
 <script>
 const SUPABASE_URL = "https://lqgkrhpjtqbazhuailio.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zSBDs4k7lnYS8sHk3OEOIQ_TihMZ-Qg";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let supabaseClient = null;
+let supabaseStartupError = null;
 let allJobs = [];
+
+function withTimeout(promise, milliseconds, message){
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_,reject)=>{ timer = setTimeout(()=>reject(new Error(message)), milliseconds); })
+  ]).finally(()=>clearTimeout(timer));
+}
+
+try {
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("The job service library could not be loaded. Check your internet connection and refresh the page.");
+  }
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} catch (error) {
+  supabaseStartupError = error;
+  console.error("Supabase startup error:", error);
+}
 
 const testimonials = [
 ["Ahmed Al-Farsi","🇦🇪","United Arab Emirates","JobConnect made my international job search much easier. The process was professional, straightforward, and rewarding."],
@@ -208,28 +227,51 @@ testimonials.forEach((item,index)=>{
   testimonialList.appendChild(card);
 });
 
-async function loadJobs(){
+function showJobStatus(message, allowRetry=false){
   const status = document.getElementById("status");
+  status.replaceChildren(document.createTextNode(message));
+  if(allowRetry){
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Try loading jobs again";
+    retry.style.marginLeft = "10px";
+    retry.addEventListener("click", loadJobs);
+    status.appendChild(retry);
+  }
+}
+
+async function loadJobs(){
   const jobList = document.getElementById("jobList");
-  status.textContent = "Loading job vacancies...";
+  showJobStatus("Loading job vacancies...");
   jobList.replaceChildren();
+  allJobs = [];
+  let timeoutId;
   try {
-    const {data,error} = await supabaseClient
+    if(!supabaseClient){
+      throw supabaseStartupError || new Error("The job service is not available. Please check your internet connection and refresh.");
+    }
+    const request = supabaseClient
       .from("jobs")
       .select("id,title,company,location,salary,job_type,description")
       .eq("published",true)
       .order("id",{ascending:false});
-    if(error) throw error;
-    allJobs = data || [];
+    const timeout = new Promise((_, reject)=>{
+      timeoutId = setTimeout(()=>reject(new Error("The job server took too long to respond. Please try again.")), 20000);
+    });
+    const result = await Promise.race([request, timeout]);
+    clearTimeout(timeoutId);
+    if(result.error) throw result.error;
+    allJobs = result.data || [];
     if(allJobs.length === 0){
-      status.textContent = "No job vacancies available right now.";
+      showJobStatus("No published job vacancies are available right now.");
       return;
     }
-    status.textContent = allJobs.length + " job vacancy/vacancies available.";
+    showJobStatus(allJobs.length + " job vacancy/vacancies available.");
     displayJobs(allJobs);
   } catch(error) {
+    if(timeoutId) clearTimeout(timeoutId);
     console.error("Job loading error:",error);
-    status.textContent = "Unable to load jobs: " + (error.message || "Please try again later.");
+    showJobStatus("Unable to load job vacancies. " + (error.message || "Please check your connection and try again."), true);
   }
 }
 
@@ -286,76 +328,14 @@ applicationForm.addEventListener("submit",async function(event){
   const button = document.getElementById("submitButton");
   const status = document.getElementById("applicationStatus");
   if(!this.reportValidity()) return;
+  if(!supabaseClient){
+    status.className = "error";
+    status.textContent = "The application service is unavailable right now. Please check your internet connection and try again.";
+    return;
+  }
   const form = new FormData(this);
   const uploadedDocuments = [];
   button.disabled = true;
   button.textContent = "Submitting...";
   status.className = "muted";
   status.textContent = "Uploading documents securely. Please wait...";
-  try {
-    const documentFields = [
-      ["passport","International Passport"],
-      ["cv","CV / Resume"],
-      ["education","Educational Certificates"],
-      ["professional","Professional Qualifications"],
-      ["photo","Passport Photograph"],
-      ["police","Police Clearance"],
-      ["medical","Medical Fitness Certificate"]
-    ];
-    for(const [field,label] of documentFields){
-      const file = form.get(field);
-      if(!file || file.size === 0) continue;
-      if(file.size > 10 * 1024 * 1024){
-        throw new Error(label + " exceeds the 10MB file limit.");
-      }
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const filePath = crypto.randomUUID() + "/" + field + "_" + safeName;
-      const {error:uploadError} = await supabaseClient
-        .storage
-        .from("applicant-documents")
-        .upload(filePath,file,{cacheControl:"3600",upsert:false});
-      if(uploadError) throw uploadError;
-      uploadedDocuments.push({
-        document_type:label,
-        file_path:filePath,
-        original_name:file.name
-      });
-    }
-    status.textContent = "Saving your application...";
-    const application = {
-      full_name:form.get("name"),
-      email:form.get("email"),
-      phone:form.get("phone"),
-      nationality:form.get("nationality"),
-      country_of_residence:form.get("country"),
-      job_title:form.get("job"),
-      years_experience:form.get("experience"),
-      cover_letter:form.get("message") || "",
-      notification_preference:form.get("notification"),
-      documents:uploadedDocuments,
-      cv_url:uploadedDocuments.find(d=>d.document_type === "CV / Resume")?.file_path || null,
-      privacy_consent:true
-    };
-    const {error:insertError} = await supabaseClient
-      .from("applications")
-      .insert([application]);
-    if(insertError) throw insertError;
-    status.className = "success";
-    status.textContent = "Your application has been submitted successfully. Thank you for applying!";
-
-applicationForm.reset();
-
-} catch(error) {
-    console.error("Application submission error:", error);
-    status.className = "error";
-    status.textContent = "Submission failed: " + (error.message || "Please try again later.");
-} finally {
-    button.disabled = false;
-    button.textContent = "Submit Application";
-}
-});
-
-loadJobs();
-</script>
-</body>
-</html>
