@@ -48,6 +48,24 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <a href="#testimonials">Testimonials</a>
 <a href="#apply">Apply</a>
 </nav>
+
+<div id="language-tools" aria-label="Website language" style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;background:#eaf2fb;color:#073b70">
+  <label for="site-language" style="font-weight:bold">Language / Idioma / Langue:</label>
+  <select id="site-language" aria-label="Choose website language" style="width:auto;min-width:155px;margin:0;padding:9px">
+    <option value="auto">Automatic (browser language)</option>
+    <option value="en">English</option><option value="ar">العربية</option>
+    <option value="fr">Français</option><option value="es">Español</option>
+    <option value="pt">Português</option><option value="de">Deutsch</option>
+    <option value="it">Italiano</option><option value="hi">हिन्दी</option>
+    <option value="zh-CN">中文</option><option value="ja">日本語</option>
+    <option value="ko">한국어</option><option value="ru">Русский</option>
+    <option value="tr">Türkçe</option><option value="sw">Kiswahili</option>
+    <option value="ha">Hausa</option><option value="yo">Yorùbá</option>
+  </select>
+  <span id="language-note" style="font-size:12px">Uses your browser's preferred language. You can change it anytime.</span>
+</div>
+<div id="google_translate_element" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"></div>
+
 <div class="container" id="home">
 <div class="card">
 <h2>Welcome to Job Opportunities Hub</h2>
@@ -410,5 +428,48 @@ applicationForm.addEventListener("submit",async function(event){
 
 loadJobs();
 </script>
+
+<script>
+(function(){
+  const supported = new Set(["en","ar","fr","es","pt","de","it","hi","zh-CN","ja","ko","ru","tr","sw","ha","yo"]);
+  const select = document.getElementById("site-language");
+  const note = document.getElementById("language-note");
+  const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+    .map(x => String(x).toLowerCase());
+  let detected = "en";
+  for (const lang of preferred) {
+    const base = lang.split("-")[0];
+    const match = base === "zh" ? "zh-CN" : base;
+    if (supported.has(match)) { detected = match; break; }
+  }
+  function applyLanguage(code) {
+    const combo = document.querySelector(".goog-te-combo");
+    if (!combo) {
+      if(note) note.textContent = "Translation is loading. If it does not appear, refresh or choose a language again.";
+      return false;
+    }
+    combo.value = code === "auto" ? detected : code;
+    combo.dispatchEvent(new Event("change"));
+    if(note) note.textContent = code === "auto" ? "Automatic language: " + detected : "Selected language: " + code;
+    return true;
+  }
+  window.googleTranslateElementInit = function() {
+    new google.translate.TranslateElement({
+      pageLanguage: "en",
+      includedLanguages: "en,ar,fr,es,pt,de,it,hi,zh-CN,ja,ko,ru,tr,sw,ha,yo",
+      autoDisplay: false
+    }, "google_translate_element");
+    const target = select.value === "auto" ? detected : select.value;
+    let attempts = 0;
+    const timer = setInterval(function(){
+      attempts++;
+      if(applyLanguage(target) || attempts >= 30) clearInterval(timer);
+    }, 300);
+  };
+  select.addEventListener("change", function(){ applyLanguage(this.value); });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
 </body>
 </html>
