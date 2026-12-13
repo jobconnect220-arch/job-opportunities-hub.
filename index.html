@@ -328,7 +328,7 @@ function displayJobs(jobs){
     apply.addEventListener("click",()=>{
       document.querySelector('[name="job"]').value = job.title || "";
     });
-    const sourceUrl = (job.requirements || "").match(/https?:\\/\\/[^\\s]+/);
+    const sourceUrl = (job.requirements || "").replace(/^Source:\s*/, "").trim();
     if (sourceUrl) {
       const source = document.createElement("a");
       source.href = sourceUrl[0];
