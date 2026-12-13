@@ -77,6 +77,27 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <h2>Latest Job Vacancies</h2>
 <input type="search" id="search" placeholder="Search by job ID, title or company...">
 <p id="status" class="muted">Loading job vacancies...</p>
+<div class="job" id="featured-international">
+<h3>Featured International Vacancies</h3>
+<p>These listings are published separately from the database vacancies below. Select a category to view the full details and application links.</p>
+<div class="job">
+<h3>UK Visa-Sponsorship Listings (2)</h3>
+<p>Two selected UK job adverts. Applicants must check the employer's current sponsorship and overseas applicant eligibility.</p>
+<a class="apply" href="#uk-sponsored-jobs">View UK vacancies</a>
+</div>
+<div class="job">
+<h3>Driving Jobs in Oman and Saudi Arabia (3)</h3>
+<p>Heavy truck and trailer driving adverts. Benefits and eligibility differ by vacancy; one Saudi listing is for applicants already holding Saudi Iqama and licence.</p>
+<a class="apply" href="#international-driving-jobs">View driving vacancies</a>
+<a class="apply" href="#more-driving-jobs" style="margin-left:8px">View more driving vacancies</a>
+</div>
+<div class="job">
+<h3>Warehouse Management — Saudi Arabia (1)</h3>
+<p>Warehouse Supervisor advert with visa/work permit, accommodation and meals advertised. Verify overseas recruitment with the recruiter.</p>
+<a class="apply" href="#warehouse-management-jobs">View warehouse vacancy</a>
+</div>
+<p class="muted">Featured external listings: 6. They are separate from the live database count and are not guaranteed until confirmed by the employer.</p>
+</div>
 <div id="jobList"></div>
 </section>
 
@@ -383,7 +404,7 @@ async function loadJobs(){
       showJobStatus("No published job vacancies are available right now.");
       return;
     }
-    showJobStatus(allJobs.length + " job vacancy/vacancies available.");
+    showJobStatus(allJobs.length + " database job vacancies available, plus 6 featured international listings above.");
     displayJobs(allJobs);
   } catch(error) {
     if(timeoutId) clearTimeout(timeoutId);
@@ -430,7 +451,7 @@ function displayJobs(jobs){
     const sourceUrl = (job.requirements || "").replace(/^Source:\s*/, "").trim();
     if (sourceUrl) {
       const source = document.createElement("a");
-      source.href = sourceUrl[0];
+      source.href = sourceUrl;
       source.target = "_blank";
       source.rel = "noopener noreferrer";
       source.className = "apply";
