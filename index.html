@@ -315,17 +315,32 @@ function displayJobs(jobs){
     type.textContent = "Job Type: " + (job.job_type || "Not specified");
     const description = document.createElement("p");
     description.textContent = job.description || "Contact us for more information.";
+    const deadline = document.createElement("p");
+    deadline.className = "muted";
+    deadline.textContent = "Application deadline: " + (job.application_deadline || "Check the original listing");
     const id = document.createElement("p");
     id.className = "muted";
     id.textContent = "Job ID: " + job.id;
     const apply = document.createElement("a");
     apply.className = "apply";
     apply.href = "#apply";
-    apply.textContent = "Apply for this Job";
+    apply.textContent = "Apply through Job Opportunities Hub";
     apply.addEventListener("click",()=>{
       document.querySelector('[name="job"]').value = job.title || "";
     });
-    card.append(title,details,salary,type,description,id,apply);
+    const sourceUrl = (job.requirements || "").match(/https?:\\/\\/[^\\s]+/);
+    if (sourceUrl) {
+      const source = document.createElement("a");
+      source.href = sourceUrl[0];
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.className = "apply";
+      source.style.marginLeft = "8px";
+      source.textContent = "View original LinkedIn vacancy";
+      card.append(title,details,salary,type,description,deadline,id,apply,source);
+    } else {
+      card.append(title,details,salary,type,description,deadline,id,apply);
+    }
     jobList.appendChild(card);
   });
 }
