@@ -863,23 +863,18 @@ loadJobs();
   const supported = new Set(["en","ar","fr","es","pt","de","it","hi","zh-CN","ja","ko","ru","tr","sw","ha","yo"]);
   const select = document.getElementById("site-language");
   const note = document.getElementById("language-note");
-  const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
-    .map(x => String(x).toLowerCase());
-  let detected = "en";
-  for (const lang of preferred) {
-    const base = lang.split("-")[0];
-    const match = base === "zh" ? "zh-CN" : base;
-    if (supported.has(match)) { detected = match; break; }
-  }
+  // Keep the website in English on first visit. Visitors can choose any supported language.
+  const detected = "en";
+  if (select) select.value = "en";
   function applyLanguage(code) {
     const combo = document.querySelector(".goog-te-combo");
     if (!combo) {
-      if(note) note.textContent = "Automatic translation is loading. Your browser language is " + detected + ". You can choose another language above.";
+      if(note) note.textContent = "Website language: English. Choose your preferred language above.";
       return false;
     }
     combo.value = code === "auto" ? detected : code;
     combo.dispatchEvent(new Event("change"));
-    if(note) note.textContent = code === "auto" ? "Auto-selected from browser language: " + detected : "Selected language: " + code;
+    if(note) note.textContent = "Selected language: " + (code === "auto" ? "English" : code);
     return true;
   }
   window.googleTranslateElementInit = function() {
@@ -888,7 +883,7 @@ loadJobs();
       includedLanguages: "en,ar,fr,es,pt,de,it,hi,zh-CN,ja,ko,ru,tr,sw,ha,yo",
       autoDisplay: false
     }, "google_translate_element");
-    const target = select.value === "auto" ? detected : select.value;
+    const target = "en";
     let attempts = 0;
     const timer = setInterval(function(){
       attempts++;
