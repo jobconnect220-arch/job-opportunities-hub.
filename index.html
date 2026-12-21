@@ -862,13 +862,35 @@ loadJobs();
 
 <script>
 (function(){
+  // Select the supported language most commonly used for the visitor's detected country.
+  // For multilingual countries, this is a practical default, not a claim that everyone speaks it.
   const countryLanguage = {
-    NG:"en",GB:"en",US:"en",IE:"en",CA:"en",AU:"en",NZ:"en",
+    // English
+    NG:"en",GB:"en",US:"en",IE:"en",CA:"en",AU:"en",NZ:"en",ZA:"en",GH:"en",LR:"en",SL:"en",GM:"en",KE:"sw",UG:"sw",TZ:"sw",
+    ZM:"en",ZW:"en",MW:"en",BW:"en",NA:"en",LS:"en",SZ:"en",SS:"en",SD:"ar",ER:"en",ET:"en",RW:"en",BI:"fr",
+    JM:"en",TT:"en",BB:"en",BS:"en",BZ:"en",GY:"en",AG:"en",KN:"en",LC:"en",VC:"en",DM:"en",GD:"en",
+    FJ:"en",PG:"en",SB:"en",VU:"en",WS:"en",TO:"en",FM:"en",MH:"en",PW:"en",KI:"en",TV:"en",
+    // Arabic
     AE:"ar",SA:"ar",QA:"ar",KW:"ar",BH:"ar",OM:"ar",JO:"ar",LB:"ar",IQ:"ar",EG:"ar",MA:"ar",DZ:"ar",TN:"ar",
-    FR:"fr",BE:"fr",SN:"fr",CI:"fr",CM:"fr",CD:"fr",MG:"fr",ML:"fr",NE:"fr",BF:"fr",GA:"fr",GN:"fr",
-    ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",EC:"es",BO:"es",PY:"es",UY:"es",
-    PT:"pt",BR:"pt",DE:"de",AT:"de",IT:"it",IN:"hi",CN:"zh-CN",JP:"ja",KR:"ko",RU:"ru",TR:"tr",
-    KE:"sw",TZ:"sw",UG:"sw"
+    LY:"ar",YE:"ar",SY:"ar",PS:"ar",MR:"ar",DJ:"ar",KM:"ar",SO:"ar",
+    // French
+    FR:"fr",BE:"fr",SN:"fr",CI:"fr",CM:"fr",CD:"fr",CG:"fr",GA:"fr",GN:"fr",ML:"fr",NE:"fr",BF:"fr",TG:"fr",
+    BJ:"fr",TD:"fr",CF:"fr",MG:"fr",MU:"fr",SC:"fr",HT:"fr",LU:"fr",MC:"fr",GQ:"fr",
+    // Spanish
+    ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",EC:"es",BO:"es",PY:"es",UY:"es",CR:"es",
+    PA:"es",GT:"es",HN:"es",SV:"es",NI:"es",CU:"es",DO:"es",PR:"es",
+    // Portuguese
+    PT:"pt",BR:"pt",AO:"pt",MZ:"pt",CV:"pt",GW:"pt",ST:"pt",TL:"pt",
+    // German / Italian
+    DE:"de",AT:"de",CH:"de",LI:"de",IT:"it",SM:"it",VA:"it",
+    // South and East Asia
+    IN:"hi",CN:"zh-CN",TW:"zh-CN",HK:"zh-CN",MO:"zh-CN",JP:"ja",KR:"ko",KP:"ko",
+    // Russian-speaking default regions
+    RU:"ru",BY:"ru",KZ:"ru",KG:"ru",TJ:"ru",UZ:"ru",
+    // Turkish
+    TR:"tr",CY:"tr",
+    // Swahili
+    KE:"sw",TZ:"sw"
   };
   const note = document.getElementById("language-note");
   let selectedLanguage = "en";
