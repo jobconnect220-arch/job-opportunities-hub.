@@ -90,7 +90,7 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
     <option value="tr">Türkçe</option><option value="sw">Kiswahili</option>
     <option value="ha">Hausa</option><option value="yo">Yorùbá</option>
   </select>
-  <span id="language-note" style="font-size:12px">Uses your browser's preferred language. You can change it anytime.</span>
+  <span id="language-note" style="font-size:12px">Automatically selects a language from the visitor's browser language settings. Visitors can change it anytime.</span>
 </div>
 <div id="google_translate_element" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"></div>
 
@@ -874,12 +874,12 @@ loadJobs();
   function applyLanguage(code) {
     const combo = document.querySelector(".goog-te-combo");
     if (!combo) {
-      if(note) note.textContent = "Translation is loading. If it does not appear, refresh or choose a language again.";
+      if(note) note.textContent = "Automatic translation is loading. Your browser language is " + detected + ". You can choose another language above.";
       return false;
     }
     combo.value = code === "auto" ? detected : code;
     combo.dispatchEvent(new Event("change"));
-    if(note) note.textContent = code === "auto" ? "Automatic language: " + detected : "Selected language: " + code;
+    if(note) note.textContent = code === "auto" ? "Auto-selected from browser language: " + detected : "Selected language: " + code;
     return true;
   }
   window.googleTranslateElementInit = function() {
@@ -927,11 +927,8 @@ s0.parentNode.insertBefore(s1,s0);
   document.getElementById("relocation-popup-dismiss").addEventListener("click", close);
   document.getElementById("relocation-popup-details").addEventListener("click", close);
   popup.addEventListener("click", function(event){ if(event.target === popup) close(); });
-  let alreadySeen = false;
-  try { alreadySeen = sessionStorage.getItem("jobconnectRelocationPopupSeen") === "yes"; } catch(e) {}
-  if (!alreadySeen) {
-    window.setTimeout(function(){ popup.style.display = "flex"; }, 900);
-  }
+  // Show the support message on every fresh page visit.
+  window.setTimeout(function(){ popup.style.display = "flex"; }, 1200);
 })();
 </script>
 \n</body>
