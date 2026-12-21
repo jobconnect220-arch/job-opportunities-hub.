@@ -31,9 +31,32 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
  nav a{display:inline-block;margin:7px}
  header h1{font-size:24px}
 }
-</style>
+
+#relocation-support-popup{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,20,38,.72)}
+#relocation-support-popup .popup-panel{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:26px;box-shadow:0 18px 55px rgba(0,0,0,.3);border-top:6px solid #087bdb}
+#relocation-support-popup h2{margin:4px 38px 12px 0;color:#073b70}
+#relocation-support-popup p{line-height:1.55}
+#relocation-support-popup .popup-close{position:absolute;right:14px;top:12px;background:#eaf2fb;color:#073b70;border:0;border-radius:50%;width:38px;height:38px;padding:0;font-size:24px}
+#relocation-support-popup .popup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#relocation-support-popup .popup-secondary{background:#eaf2fb;color:#073b70}
+\n</style>
 </head>
-<body>
+<body>\n
+<div id="relocation-support-popup" role="dialog" aria-modal="true" aria-labelledby="relocation-popup-title" aria-describedby="relocation-popup-description">
+  <div class="popup-panel">
+    <button type="button" class="popup-close" id="relocation-popup-close" aria-label="Close message">&times;</button>
+    <p style="margin:0;color:#087bdb;font-weight:bold;text-transform:uppercase;letter-spacing:.5px">JobConnect Relocation Support</p>
+    <h2 id="relocation-popup-title">Need help with your trip, visa or relocation costs?</h2>
+    <p id="relocation-popup-description"><strong>Eligible applicants may receive financial support</strong> towards approved visa-processing, flight/travel and relocation expenses for a confirmed job opportunity.</p>
+    <p><strong>Repay after you start work:</strong> If your support is approved, repayment begins only after you have started the approved job and received your first salary, in instalments set out in a written agreement.</p>
+    <p class="notice"><strong>Please note:</strong> Support is subject to eligibility, available funds, employer confirmation and a signed agreement. JobConnect does not issue visas and cannot guarantee a job, visa approval or travel. The agreement will explain the amount, any fees or interest, repayment schedule and what happens if the job or travel does not proceed. Never pay for a guaranteed job or visa.</p>
+    <div class="popup-actions">
+      <a class="apply" href="#relocation-support" id="relocation-popup-details">View support details</a>
+      <button type="button" class="popup-secondary" id="relocation-popup-dismiss">Close</button>
+    </div>
+  </div>
+</div>
+
 <header>
 <h1>Job Opportunities Hub</h1>
 <p>Job Opportunities Hub publishes and manages the vacancy listings on this website. All applications must be submitted through this website.</p>
@@ -891,5 +914,25 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
-</body>
+
+<script>
+(function(){
+  const popup = document.getElementById("relocation-support-popup");
+  if (!popup) return;
+  const close = function(){
+    popup.style.display = "none";
+    try { sessionStorage.setItem("jobconnectRelocationPopupSeen", "yes"); } catch(e) {}
+  };
+  document.getElementById("relocation-popup-close").addEventListener("click", close);
+  document.getElementById("relocation-popup-dismiss").addEventListener("click", close);
+  document.getElementById("relocation-popup-details").addEventListener("click", close);
+  popup.addEventListener("click", function(event){ if(event.target === popup) close(); });
+  let alreadySeen = false;
+  try { alreadySeen = sessionStorage.getItem("jobconnectRelocationPopupSeen") === "yes"; } catch(e) {}
+  if (!alreadySeen) {
+    window.setTimeout(function(){ popup.style.display = "flex"; }, 900);
+  }
+})();
+</script>
+\n</body>
 </html>
