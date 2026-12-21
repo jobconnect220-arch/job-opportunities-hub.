@@ -935,18 +935,43 @@ s0.parentNode.insertBefore(s1,s0);
 
 <script>
 (function(){
-  const popup = document.getElementById("relocation-support-popup");
-  if (!popup) return;
-  const close = function(){
-    popup.style.display = "none";
-    try { sessionStorage.setItem("jobconnectRelocationPopupSeen", "yes"); } catch(e) {}
-  };
-  document.getElementById("relocation-popup-close").addEventListener("click", close);
-  document.getElementById("relocation-popup-dismiss").addEventListener("click", close);
-  document.getElementById("relocation-popup-details").addEventListener("click", close);
-  popup.addEventListener("click", function(event){ if(event.target === popup) close(); });
-  // Show the support message on every fresh page visit.
-  window.setTimeout(function(){ popup.style.display = "flex"; }, 1200);
+  function initialiseRelocationPopup(){
+    var popup = document.getElementById("relocation-support-popup");
+    if (!popup || popup.dataset.initialised === "yes") return;
+    popup.dataset.initialised = "yes";
+
+    function closePopup(){
+      popup.style.setProperty("display", "none", "important");
+    }
+
+    var closeButton = document.getElementById("relocation-popup-close");
+    var dismissButton = document.getElementById("relocation-popup-dismiss");
+    var detailsLink = document.getElementById("relocation-popup-details");
+    if (closeButton) closeButton.addEventListener("click", closePopup);
+    if (dismissButton) dismissButton.addEventListener("click", closePopup);
+    if (detailsLink) detailsLink.addEventListener("click", closePopup);
+    popup.addEventListener("click", function(event){
+      if (event.target === popup) closePopup();
+    });
+
+    // Show after page rendering; retry once after full load for slower mobile connections.
+    window.setTimeout(function(){
+      popup.style.setProperty("display", "flex", "important");
+    }, 1500);
+    window.addEventListener("load", function(){
+      window.setTimeout(function(){
+        if (popup.style.display === "none" || !popup.style.display) {
+          popup.style.setProperty("display", "flex", "important");
+        }
+      }, 800);
+    }, {once:true});
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialiseRelocationPopup, {once:true});
+  } else {
+    initialiseRelocationPopup();
+  }
 })();
 </script>
 \n</body>
