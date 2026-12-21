@@ -91,10 +91,6 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <a href="#apply">Apply</a>
 </nav>
 
-<div id="language-tools" aria-label="Website language options" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;background:#eaf2fb;color:#073b70">
-  <strong>Website language: English</strong>
-  <span>Use the translation menu only if you want to read this website in another language:</span>
-  <div id="google_translate_element" aria-label="Choose a translation language"></div>
 </div>
 
 <div class="container" id="home">
@@ -860,20 +856,6 @@ applicationForm.addEventListener("submit",async function(event){
 
 loadJobs();
 </script>
-
-<script>
-/* English is the default. Translation is visitor-controlled; never auto-select a language from IP or browser location. */
-window.googleTranslateElementInit = function(){
-  new google.translate.TranslateElement({
-    pageLanguage:"en",
-    includedLanguages:"en,ar,fr,es,pt,de,it,hi,zh-CN,ja,ko,ru,tr,sw",
-    autoDisplay:false
-  },"google_translate_element");
-};
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
-
-
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
