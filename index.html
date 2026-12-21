@@ -896,6 +896,24 @@ loadJobs();
     }, 300);
   };
   select.addEventListener("change", function(){ applyLanguage(this.value); });
+
+  // Re-apply the selected language when database vacancies or other page content are added later.
+  let translationRefreshQueued = false;
+  const pageObserver = new MutationObserver(function(records){
+    const hasNewText = records.some(function(record){
+      return record.addedNodes && record.addedNodes.length > 0;
+    });
+    if (!hasNewText || translationRefreshQueued) return;
+    translationRefreshQueued = true;
+    window.setTimeout(function(){
+      translationRefreshQueued = false;
+      const combo = document.querySelector(".goog-te-combo");
+      if (combo && combo.value) {
+        combo.dispatchEvent(new Event("change"));
+      }
+    }, 700);
+  });
+  pageObserver.observe(document.body, {childList:true, subtree:true});
 })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
