@@ -863,6 +863,7 @@ loadJobs();
 <script>
 (function(){
   const countryLanguage = {
+    NG:"en",GB:"en",US:"en",IE:"en",CA:"en",AU:"en",NZ:"en",
     AE:"ar",SA:"ar",QA:"ar",KW:"ar",BH:"ar",OM:"ar",JO:"ar",LB:"ar",IQ:"ar",EG:"ar",MA:"ar",DZ:"ar",TN:"ar",
     FR:"fr",BE:"fr",SN:"fr",CI:"fr",CM:"fr",CD:"fr",MG:"fr",ML:"fr",NE:"fr",BF:"fr",GA:"fr",GN:"fr",
     ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",EC:"es",BO:"es",PY:"es",UY:"es",
@@ -896,8 +897,9 @@ loadJobs();
       const response=await fetch("https://ipapi.co/json/",{headers:{Accept:"application/json"},cache:"no-store"});
       if(!response.ok) throw new Error("Location lookup unavailable");
       const data=await response.json();
-      const country=String(data.country_code||data.country||"").toUpperCase();
-      const language=countryLanguage[country]||"en";
+      const country=String(data.country_code||data.country||"").trim().toUpperCase();
+      // Nigeria is explicitly mapped to English, regardless of browser language.
+      const language=country==="NG" ? "en" : (countryLanguage[country]||"en");
       selectedLanguage=language;
       if(note) note.textContent=(data.country_name ? data.country_name+" detected — " : "Your location detected — ")+"website language: "+language+".";
       let tries=0;
