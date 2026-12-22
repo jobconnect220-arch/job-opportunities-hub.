@@ -40,7 +40,15 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 #relocation-support-popup .popup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 #relocation-support-popup .popup-secondary{background:#eaf2fb;color:#073b70}
 #relocation-popup-agree:disabled{opacity:.45;cursor:not-allowed}
-\n</style>
+\n
+.brandbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+.brandmark{width:58px;height:58px;flex:0 0 58px}
+.brandname{font-size:25px;font-weight:800;letter-spacing:.4px;color:#fff}
+.brandtag{font-size:12px;margin:3px 0 0;color:#e6efff}
+#google_translate_element{position:fixed;right:10px;bottom:10px;z-index:9999;background:#fff;padding:5px 8px;border-radius:8px;box-shadow:0 2px 12px #0002;font-size:12px}
+.goog-te-banner-frame{display:none!important}body{top:0!important}
+
+</style>
 </head>
 <body>\n
 <div id="relocation-support-popup" role="dialog" aria-modal="true" aria-labelledby="relocation-popup-title" aria-describedby="relocation-popup-description">
@@ -72,7 +80,15 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 </div>
 
 <header>
-<h1>Job Opportunities Hub</h1>
+<div class="brandbar" aria-label="JobConnect logo">
+<svg class="brandmark" viewBox="0 0 100 100" role="img" aria-label="JobConnect globe and people logo">
+<circle cx="50" cy="50" r="47" fill="#fff" stroke="#d6b45b" stroke-width="5"/>
+<circle cx="50" cy="50" r="34" fill="#073b70"/>
+<path d="M16 50h68M50 16c-13 13-18 25-18 34s5 21 18 34M50 16c13 13 18 25 18 34s-5 21-18 34M22 32h56M22 68h56" fill="none" stroke="#d6b45b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="50" cy="39" r="7" fill="#fff"/><path d="M36 64c2-11 8-16 14-16s12 5 14 16" fill="#fff"/>
+</svg>
+<div><div class="brandname">JobConnect</div><p class="brandtag">Connecting People to Opportunities Worldwide</p></div>
+</div>
 <p>Job Opportunities Hub publishes and manages the vacancy listings on this website. All applications must be submitted through this website.</p>
 <p>Your gateway to new career opportunities</p>
 </header>
@@ -895,5 +911,40 @@ s0.parentNode.insertBefore(s1,s0);
   else initialiseRelocationPopup();
 })();
 </script>
-\n</body>
+\n
+<div id="google_translate_element" aria-label="Website language selector"></div>
+<script>
+(function(){
+  var languageByCountry = {
+    NG:"en",GH:"en",KE:"en",UG:"en",ZA:"en",US:"en",GB:"en",CA:"en",AU:"en",
+    KW:"ar",SA:"ar",AE:"ar",QA:"ar",OM:"ar",BH:"ar",IT:"it",DE:"de",FR:"fr",
+    ES:"es",PT:"pt",RU:"ru",CN:"zh-CN",JP:"ja",KR:"ko",TR:"tr",NL:"nl",
+    BE:"nl",PL:"pl",RO:"ro",GR:"el",SE:"sv",NO:"no",DK:"da",FI:"fi",
+    IN:"hi",BD:"bn",PK:"ur",ID:"id",MY:"ms",TH:"th",VN:"vi",UA:"uk"
+  };
+  function setLanguage(code){
+    if(!code || code==="en") return;
+    document.cookie="googtrans=/en/"+code+";path=/;max-age=31536000;SameSite=Lax";
+    document.cookie="googtrans=/en/"+code+";path=/;domain="+location.hostname+";max-age=31536000;SameSite=Lax";
+  }
+  function loadTranslator(){
+    if(window.google && window.google.translate) return;
+    window.googleTranslateElementInit=function(){
+      new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE}, "google_translate_element");
+    };
+    var s=document.createElement("script");
+    s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async=true;document.head.appendChild(s);
+  }
+  fetch("https://ipwho.is/?fields=success,country_code",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d && d.success && languageByCountry[d.country_code]) setLanguage(languageByCountry[d.country_code]);
+    })
+    .catch(function(){})
+    .finally(loadTranslator);
+})();
+</script>
+
+</body>
 </html>
