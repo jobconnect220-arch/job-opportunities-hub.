@@ -104,6 +104,7 @@ body{top:0!important}
 <a href="#international-driving-jobs">Driving Jobs</a>
 <a href="#warehouse-management-jobs">Warehouse Jobs</a>
 <a href="#canada-warehouse-driver-jobs">Canada Warehouse & Driving</a>
+<a href="#norway-jobs">Norway Jobs</a>
 <a href="#construction-jobs">Construction Jobs</a>
 <a href="#international-construction-jobs">Construction Abroad</a>
 <a href="#hotel-restaurant-jobs">Hotel & Restaurant Jobs</a>
@@ -144,6 +145,11 @@ body{top:0!important}
 <h3>Warehouse Management — Saudi Arabia (1)</h3>
 <p>Warehouse Supervisor advert with visa/work permit, accommodation and meals advertised. Verify overseas recruitment with the recruiter.</p>
 <a class="apply" href="#warehouse-management-jobs">View warehouse vacancy</a>
+</div>
+<div class="job">
+<h3>Construction Workers — Stavanger, Norway (30 positions)</h3>
+<p>Carpenters, painters, concrete workers, formwork carpenters and other experienced construction trades.</p>
+<a class="apply" href="#norway-jobs">View Norway vacancy</a>
 </div>
 <div class="job">
 <h3>Construction Jobs — UAE (1)</h3>
@@ -867,6 +873,28 @@ body{top:0!important}
 </section>
 
 
+<section id="norway-jobs" class="card">
+<h2>Norway Construction Jobs — 30 Positions</h2>
+<p>International recruitment opportunity listed through the EURES network for construction projects in Stavanger, Norway.</p>
+<div class="job">
+<h3>Construction Workers — Robust Bemanning AS</h3>
+<p><strong>Location:</strong> Stavanger, Norway</p>
+<p><strong>Vacancies:</strong> 30 construction worker positions</p>
+<p><strong>Available trades:</strong> Carpenters, painters, concrete workers, formwork carpenters and other construction trades.</p>
+<p><strong>Work:</strong> Residential, commercial and industrial construction projects. Both temporary and permanent opportunities may be available depending on skills and experience.</p>
+<p><strong>Requirements:</strong> Previous construction industry experience; good English communication; ability to work independently and safely with a team. A vocational qualification or trade certificate is an advantage. Relevant experience may be accepted in place of formal education. A Category B driving licence and trade certificates are additional advantages.</p>
+<p><strong>Working hours:</strong> Minimum 162.5 hours per month, as stated in the EURES vacancy information.</p>
+<p><strong>Salary:</strong> Based on qualifications, relevant experience and the position offered, with employment conditions under applicable Norwegian collective agreements and labour legislation. The source advert does not publish a fixed salary amount; obtain the gross hourly rate and any overtime terms in the written offer.</p>
+<p><strong>Accommodation:</strong> The recruiter states that it can help with accommodation. Free accommodation is not confirmed in the source advert. Any JobConnect accommodation or relocation assistance is subject to eligibility and written approval.</p>
+<p><strong>Meals:</strong> Not specified in the source advert.</p>
+<p><strong>Work permit:</strong> The advert does not explicitly guarantee visa sponsorship. Applicants who need a Norwegian residence permit must confirm that the employer will provide the required job offer and support the applicable immigration process before making travel plans.</p>
+<p><strong>Application deadline:</strong> 30 June 2027, as stated in the EURES vacancy notice.</p>
+<p><strong>Recruitment source:</strong> EURES / Spanish Public Employment Service (SEPE), vacancy for Robust Bemanning AS.</p>
+<a class="apply hub-apply" href="#apply" data-job="Construction Worker — Robust Bemanning AS — Stavanger, Norway">Apply through JobConnect</a>
+</div>
+<p class="notice"><strong>Important:</strong> This is a published recruitment lead, not a guarantee of selection, free accommodation or visa sponsorship. JobConnect will collect applications through this website and applicants should receive and verify the employer's written employment and immigration terms before accepting an offer.</p>
+</section>
+
 <section id="canada-warehouse-driver-jobs" class="card">
 <h2>Canada Warehouse and Driving Vacancies</h2>
 <p>Explore warehouse, logistics, truck-driving and delivery opportunities in Canada. Submit your application through JobConnect.</p>
@@ -1280,7 +1308,7 @@ applicationForm.addEventListener("submit",async function(event){
 
 // Apply consistent accommodation and local-pay information to published vacancies.
 document.querySelectorAll("section").forEach(function(section){
-  if(["jobs","about","relocation-support","apply"].includes(section.id)) return;
+  if(["jobs","about","relocation-support","apply","norway-jobs"].includes(section.id)) return;
   section.querySelectorAll(".job").forEach(function(card){
     if(!card.querySelector(".hub-apply")) return;
     var heading=card.querySelector(":scope > h3");
