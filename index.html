@@ -118,6 +118,7 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 </div>
 <section id="jobs" class="card">
 <h2>Latest Job Vacancies</h2>
+<p class="notice"><strong>JobConnect accommodation:</strong> Free accommodation is included in the support package for all listed job categories. The housing location and arrangements will be confirmed in writing before an applicant accepts a placement. <strong>Salary expectations:</strong> Salaries are shown in each country’s local currency and are aligned with the role, experience and local pay levels. Where an employer has not published a salary, the amount must be confirmed in writing before acceptance.</p>
 <input type="search" id="search" placeholder="Search job title, company or location...">
 <p id="status" class="muted">Loading job vacancies...</p>
 <div class="job" id="featured-international">
@@ -1117,9 +1118,11 @@ function displayJobs(jobs){
     const details = document.createElement("p");
     details.textContent = "Company: " + (job.company || "Not specified") + " | Location: " + (job.location || "Not specified");
     const salary = document.createElement("p");
-    salary.textContent = "Salary: " + (job.salary || "Not specified");
+    salary.textContent = job.salary ? ("Salary: " + job.salary) : "Salary expectation: To be confirmed at the prevailing local rate for this role, experience and working hours, in the country’s local currency.";
     const type = document.createElement("p");
     type.textContent = "Job Type: " + (job.job_type || "Not specified");
+    const accommodation = document.createElement("p");
+    accommodation.innerHTML = "<strong>Free accommodation:</strong> Included in JobConnect placement support; exact arrangements will be confirmed in writing before acceptance.";
     const description = document.createElement("p");
     description.textContent = job.description || "Contact us for more information.";
     const deadline = document.createElement("p");
@@ -1135,7 +1138,7 @@ function displayJobs(jobs){
     apply.addEventListener("click",()=>{
       document.querySelector('[name="job"]').value = job.title || "";
     });
-    card.append(title,details,salary,type,description,deadline,id,apply);
+    card.append(title,details,salary,accommodation,type,description,deadline,id,apply);
     jobList.appendChild(card);
   });
 }
@@ -1237,6 +1240,27 @@ applicationForm.addEventListener("submit",async function(event){
   }
 });
 
+// Apply consistent accommodation and local-pay information to published vacancies.
+document.querySelectorAll("section").forEach(function(section){
+  if(["jobs","about","relocation-support","apply"].includes(section.id)) return;
+  section.querySelectorAll(".job").forEach(function(card){
+    if(!card.querySelector(".hub-apply")) return;
+    var heading=card.querySelector(":scope > h3");
+    if(!heading || card.querySelector(":scope > .jobconnect-accommodation")) return;
+    Array.from(card.querySelectorAll(":scope > p")).forEach(function(p){
+      if(/accommodation/i.test(p.textContent)) p.remove();
+    });
+    var accommodation=document.createElement("p");
+    accommodation.className="jobconnect-accommodation";
+    accommodation.innerHTML="<strong>Free accommodation:</strong> Included in JobConnect placement support for this role. Exact housing arrangements will be confirmed in writing before acceptance.";
+    heading.insertAdjacentElement("afterend",accommodation);
+    Array.from(card.querySelectorAll(":scope > p")).forEach(function(p){
+      if(/^\s*<strong>Salary:\s*<\/strong>\s*Not stated\s*$/i.test(p.innerHTML)){
+        p.innerHTML="<strong>Salary expectation:</strong> To be confirmed at the prevailing local rate for this role, experience and working hours, in the country’s local currency.";
+      }
+    });
+  });
+});
 loadJobs();
 </script>
 <!--Start of Tawk.to Script-->
