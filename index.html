@@ -41,6 +41,12 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 #relocation-support-popup .popup-secondary{background:#eaf2fb;color:#073b70}
 #relocation-popup-agree:disabled{opacity:.45;cursor:not-allowed}
 \n
+/* Automatic website translation */
+#google_translate_element{display:flex;justify-content:center;align-items:center;min-height:42px;padding:7px 12px;background:#eef5fc}
+#google_translate_element .goog-te-gadget{font-family:Arial,sans-serif;color:#073b70}
+#google_translate_element select{width:auto;max-width:90vw;margin:0;padding:7px;border:1px solid #b7cbe0;border-radius:6px;background:#fff}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
 .brandbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
 .brandmark{width:58px;height:58px;flex:0 0 58px}
 .brandname{font-size:25px;font-weight:800;letter-spacing:.4px;color:#fff}
@@ -90,6 +96,7 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <p>Job Opportunities Hub publishes and manages the vacancy listings on this website. All applications must be submitted through this website.</p>
 <p>Your gateway to new career opportunities</p>
 </header>
+<div id="google_translate_element" aria-label="Website language"></div>
 <nav>
 <a href="#home">Home</a>
 <a href="#jobs">Available Jobs</a>
@@ -1019,6 +1026,39 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 <p>Contact: jobconnect220@gmail.com</p>
 
 </footer>
+<script>
+/* Translate automatically using the visitor's preferred browser language.
+   English remains the default; visitors can change language from the selector. */
+(function(){
+  var supported=["ar","de","es","fr","it","pt","ru","zh-CN","ja","ko","nl","pl","tr","uk","hi","id","vi","th","sw"];
+  function preferredLanguage(){
+    var choices=Array.isArray(navigator.languages)&&navigator.languages.length?navigator.languages:[navigator.language||"en"];
+    for(var i=0;i<choices.length;i++){
+      var code=String(choices[i]||"").toLowerCase();
+      if(code.indexOf("zh")===0)return "zh-CN";
+      code=code.split("-")[0];
+      if(supported.indexOf(code)!==-1)return code;
+    }
+    return "en";
+  }
+  try{
+    var current=document.cookie.split(";").some(function(item){return item.trim().indexOf("googtrans=")===0;});
+    if(!current){
+      var lang=preferredLanguage();
+      if(lang!=="en")document.cookie="googtrans=/en/"+lang+";path=/;max-age=31536000;SameSite=Lax";
+    }
+  }catch(e){}
+  window.googleTranslateElementInit=function(){
+    if(window.google&&google.translate&&google.translate.TranslateElement){
+      new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false, includedLanguages:"ar,de,es,fr,it,pt,ru,zh-CN,ja,ko,nl,pl,tr,uk,hi,id,vi,th,sw"}, "google_translate_element");
+    }
+  };
+  var script=document.createElement("script");
+  script.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  script.async=true;
+  document.head.appendChild(script);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('status').textContent='The job service library could not load. Check your internet connection and refresh the page.'"></script>
 <script>
 document.addEventListener("click", function(event) {
