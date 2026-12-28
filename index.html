@@ -1046,6 +1046,7 @@ body{top:0!important}
 </label>
 <button type="submit" id="submitButton">Submit Application</button>
 <p id="applicationStatus" class="muted" aria-live="polite"></p>
+<a id="whatsappFollowup" class="apply" href="#" target="_blank" rel="noopener noreferrer" style="display:none;margin-top:12px">Continue to JobConnect Agent on WhatsApp</a>
 </form>
 </section>
 </div>
@@ -1294,7 +1295,13 @@ applicationForm.addEventListener("submit",async function(event){
     );
     if(insertError) throw insertError;
     status.className = "success";
-    status.textContent = "Your application has been submitted successfully. Thank you for applying!";
+    status.textContent = "Your application has been submitted successfully. For further information, continue to the JobConnect agent on WhatsApp.";
+    const whatsappFollowup = document.getElementById("whatsappFollowup");
+    const agentMessage = "Hello JobConnect, I have successfully submitted an application on your website. My name is " +
+      String(form.get("name") || "") + " and I applied for " + String(form.get("job") || "") +
+      ". Please guide me on the next steps.";
+    whatsappFollowup.href = "https://wa.me/639656147626?text=" + encodeURIComponent(agentMessage);
+    whatsappFollowup.style.display = "inline-block";
     applicationForm.reset();
   } catch(error) {
     console.error("Application submission error:",error);
