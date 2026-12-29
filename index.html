@@ -27,6 +27,11 @@ footer{text-align:center;background:#052c52;color:white;padding:20px}
 .success{color:green}
 .error{color:#b00020}
 
+
+/* Job-specific photographs */
+.job-photo{display:block;width:100%;height:190px;object-fit:cover;border-radius:9px;margin:0 0 15px;background:#eaf1f8}
+@media(max-width:600px){.job-photo{height:165px}}
+
 @media(max-width:600px){
  nav a{display:inline-block;margin:7px}
  header h1{font-size:24px}
@@ -1192,6 +1197,30 @@ async function loadJobs(){
   }
 }
 
+function jobPhotoFor(title){
+ const t=String(title||'').toLowerCase();
+ const groups=[
+  [/truck|driver|driving|trailer|container|delivery|dispatch|rider/,'photo-1601584115197-04ecc0da31d7','Truck and delivery driving'],
+  [/warehouse|storekeeper|inventory|logistics|forklift/,'photo-1586528116311-ad8dd3c8310d','Warehouse and logistics work'],
+  [/construction|carpenter|painter|concrete|mason|formwork|welder|plumber|electrician/,'photo-1504307651254-35680f356dfd','Construction and skilled trades'],
+  [/hotel|hospitality|waiter|waitress|chef|restaurant|kitchen|cook/,'photo-155 호텔','Hotel and hospitality work'],
+  [/clean|housekeep|room attendant/,'photo-1581578731548-c64695cc6952','Cleaning and housekeeping work'],
+  [/engineer|technician|technical|maintenance/,'photo-1581092921461-eab62e97a780','Engineering and technical work'],
+  [/marketing|manager|office|administrator|product/,'photo-1497366754035-f200968a6e72','Professional office work']
+ ];
+ for(const item of groups){if(item[0].test(t) && !item[1].includes(' ')) return {url:'https://images.unsplash.com/'+item[1]+'?auto=format&fit=crop&w=1200&q=80',caption:item[2]};}
+ return {url:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80',caption:'International workplace'};
+}
+function addJobPhotographs(root){
+ (root||document).querySelectorAll('.job').forEach(function(card){
+  if(card.querySelector(':scope > .job-photo')) return;
+  const heading=card.querySelector(':scope > h3'); if(!heading)return;
+  const p=jobPhotoFor(heading.textContent); const img=document.createElement('img');
+  img.className='job-photo'; img.src=p.url; img.alt=p.caption+' — '+heading.textContent.trim(); img.loading='lazy'; img.decoding='async';
+  img.onerror=function(){this.onerror=null;this.src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80';};
+  heading.insertAdjacentElement('afterend',img);
+ });
+}
 function displayJobs(jobs){
   const jobList = document.getElementById("jobList");
   jobList.replaceChildren();
@@ -1229,7 +1258,7 @@ function displayJobs(jobs){
     apply.addEventListener("click",()=>{
       document.querySelector('[name="job"]').value = job.title || "";
     });
-    card.append(title,details,salary,accommodation,type,description,deadline,id,apply);
+    const photo = jobPhotoFor(job.title); const image = document.createElement('img'); image.className='job-photo'; image.src=photo.url; image.alt=photo.caption+' — '+(job.title||'Job vacancy'); image.loading='lazy'; image.decoding='async'; image.onerror=function(){this.onerror=null;this.src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80';}; card.append(image,title,details,salary,accommodation,type,description,deadline,id,apply);
     jobList.appendChild(card);
   });
 }
@@ -1413,6 +1442,7 @@ document.querySelectorAll("section").forEach(function(section){
     });
   });
 });
+addJobPhotographs(document);
 loadJobs();
 </script>
 <!--Start of Tawk.to Script-->
