@@ -1031,16 +1031,7 @@ body{top:0!important}
 <input type="file" name="passport" accept=".pdf,.jpg,.jpeg,.png">
 <label class="file-label">Updated CV / Resume *</label>
 <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
-<label class="file-label">Educational Certificates</label>
-<input type="file" name="education" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-<label class="file-label">Professional Qualifications</label>
-<input type="file" name="professional" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-<label class="file-label">Passport Photograph</label>
-<input type="file" name="photo" accept=".jpg,.jpeg,.png">
-<label class="file-label">Police Clearance (if required)</label>
-<input type="file" name="police" accept=".pdf,.jpg,.jpeg,.png">
-<label class="file-label">Medical Fitness Certificate (if required)</label>
-<input type="file" name="medical" accept=".pdf,.jpg,.jpeg,.png">
+<p class="muted">Only your CV/Resume is required at the first application stage. You may optionally upload your international passport bio-data page. Certificates, police clearance and medical documents will only be requested later if the employer or immigration process requires them.</p>
 <label class="file-label">How would you prefer to receive application updates?</label>
 <select name="notification" required>
 <option value="">Choose notification preference</option>
@@ -1250,12 +1241,7 @@ applicationForm.addEventListener("submit",async function(event){
   try {
     const documentFields = [
       ["passport","International Passport"],
-      ["cv","CV / Resume"],
-      ["education","Educational Certificates"],
-      ["professional","Professional Qualifications"],
-      ["photo","Passport Photograph"],
-      ["police","Police Clearance"],
-      ["medical","Medical Fitness Certificate"]
+      ["cv","CV / Resume"]
     ];
     for(const [field,label] of documentFields){
       const file = form.get(field);
