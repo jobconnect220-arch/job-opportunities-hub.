@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Opportunities Hub</title>
+<title>JobConnect | International Job Opportunities</title>
+<meta name="description" content="Explore international job opportunities with JobConnect. Review vacancy details, employer requirements and submit applications online.">
+<meta name="theme-color" content="#092b50">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(rgba(242,247,253,.82),rgba(242,247,253,.88)),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85') center center/cover fixed no-repeat;color:#222;min-height:100vh}
@@ -134,6 +136,31 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* JobConnect professional standardisation */
+:root{--jc-navy:#082747;--jc-blue:#0b5b96;--jc-gold:#d6b45b;--jc-ink:#1b2b3b;--jc-muted:#617286;--jc-line:#dce5ee}
+body{background:#f3f6fa;color:var(--jc-ink)}
+header{padding:42px 20px 46px;background:linear-gradient(118deg,#061b33 0%,#0b477b 62%,#0b69a8 100%)}
+header>p{font-size:15px}
+.brandmark{border-radius:50%}
+.brandname{letter-spacing:.1px}
+nav{background:#061b33;border-bottom:2px solid var(--jc-gold)}
+.container{max-width:1160px}
+.card{border-radius:14px;box-shadow:0 8px 26px rgba(8,39,71,.06)}
+#home>.card:first-child{margin-top:24px}
+#home>.card:first-child h2{font-size:clamp(25px,3vw,34px)}
+#jobconnect-global-campaign{background:linear-gradient(120deg,#082747,#0b5b96)!important}
+#jobs .notice{line-height:1.65}
+.job{border-left-width:4px}
+.job h3{font-size:19px}
+footer{line-height:1.8}
+footer .container{max-width:1160px}
+#relocation-support-popup{display:none!important}
+#sponsored-people-counter{display:none!important}
+@media(min-width:900px){header{padding-top:48px;padding-bottom:50px}.container{padding-left:22px;padding-right:22px}}
+@media(max-width:700px){header{padding:28px 15px 32px}.brandbar{gap:10px}.brandtag{font-size:11px}nav{border-bottom-width:1px}}
+
 </style>
 </head>
 <body>\n
@@ -213,13 +240,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 </div>
 
 <div class="container" id="home">
-<div class="card" id="sponsored-people-counter" style="text-align:center;background:linear-gradient(135deg,#fff,#edf6ff);border:2px solid #d6b45b;padding:24px">
-<p style="margin:0;color:#456;font-weight:700;letter-spacing:1px;text-transform:uppercase">JobConnect sponsorship record</p>
-<div style="font-size:clamp(46px,10vw,72px);line-height:1.15;font-weight:900;color:#087bdb;margin:8px 0">1,200</div>
-<h2 style="margin:0">People Sponsored</h2>
-<p style="margin:8px 0 0;color:#526273">JobConnect's reported sponsorship milestone.</p>
-<a class="apply" href="sponsorship.html" style="margin-top:14px">Learn About Sponsorship</a>
-</div>
+<div class="card" id="sponsored-people-counter" style="display:none" aria-hidden="true"></div>
 
 <div class="card">
 <h2>Welcome to Job Opportunities Hub</h2>
@@ -1448,7 +1469,7 @@ function displayJobs(jobs){
     const type = document.createElement("p");
     type.textContent = "Job Type: " + (job.job_type || "Not specified");
     const accommodation = document.createElement("p");
-    accommodation.innerHTML = "<strong>Free accommodation:</strong> Included in JobConnect placement support; exact arrangements will be confirmed in writing before acceptance.";
+    accommodation.innerHTML = "<strong>Accommodation:</strong> Check the individual vacancy and confirm any accommodation offer in writing with the employer before accepting.";
     const description = document.createElement("p");
     description.textContent = job.description || "Contact us for more information.";
     const id = document.createElement("p");
@@ -1605,7 +1626,7 @@ document.querySelectorAll("section").forEach(function(section){
     });
     var accommodation=document.createElement("p");
     accommodation.className="jobconnect-accommodation";
-    accommodation.innerHTML="<strong>Free accommodation:</strong> Included in JobConnect placement support for this role. Exact housing arrangements will be confirmed in writing before acceptance.";
+    accommodation.innerHTML="<strong>Accommodation:</strong> Confirm availability and terms in the employer’s written offer before accepting.";
     heading.insertAdjacentElement("afterend",accommodation);
     Array.from(card.querySelectorAll(":scope > p")).forEach(function(p){
       if(/^\s*<strong>Salary:\s*<\/strong>\s*Not stated\s*$/i.test(p.innerHTML)){
@@ -1637,7 +1658,7 @@ loadJobs();
     var acknowledged=false;
     try{acknowledged=sessionStorage.getItem("jobconnect_relocation_terms_ack")==="yes";}catch(e){}
     if(!acknowledged){
-      window.setTimeout(function(){popup.style.setProperty("display","flex","important");},700);
+      /* The website remains accessible without a blocking consent popup. Support terms are available in the Relocation Support section. */
     }
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialiseRelocationPopup,{once:true});
