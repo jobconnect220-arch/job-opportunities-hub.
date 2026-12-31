@@ -1389,33 +1389,39 @@ function displayJobs(jobs){
   });
 }
 
-document.getElementById("search").addEventListener("input",function(){
+const searchBox = document.getElementById("search");
+searchBox.addEventListener("input", function(){
   const term = this.value.toLowerCase().trim();
 
-  // Filter database vacancies by title, company, location, description and job ID.
-  const filtered = allJobs.filter(job=>
-    [job.id, job.title, job.company, job.location, job.description, job.job_type]
+  // Search database vacancies.
+  const filteredJobs = allJobs.filter(job =>
+    [job.id, job.title, job.company, job.location, job.description, job.job_type, job.salary]
       .some(value => String(value || "").toLowerCase().includes(term))
   );
-  displayJobs(filtered);
+  displayJobs(filteredJobs);
 
-  // Also search the manually featured vacancies already published in page sections.
-  document.querySelectorAll("a.hub-apply").forEach(function(applyLink){
-    const card = applyLink.closest(".job");
-    if(!card) return;
-    const matches = !term || card.textContent.toLowerCase().includes(term);
-    card.style.display = matches ? "" : "none";
+  // Search every manually published vacancy card, including cards without an Apply link.
+  const vacancySections = Array.from(document.querySelectorAll("section[id$='-jobs'], section[id='jobs']"));
+  vacancySections.forEach(function(section){
+    const cards = Array.from(section.querySelectorAll(".job"))
+      .filter(card => !card.querySelector(".job"));
+    let visibleCards = 0;
+    cards.forEach(function(card){
+      const matched = !term || card.textContent.toLowerCase().includes(term);
+      card.style.display = matched ? "" : "none";
+      if(matched) visibleCards++;
+    });
+
+    // Keep the section visible when its heading or introductory text matches.
+    const sectionTextMatches = !term || section.querySelector(":scope > h2")?.textContent.toLowerCase().includes(term) ||
+      Array.from(section.children).some(child => child.tagName === "P" && child.textContent.toLowerCase().includes(term));
+    section.style.display = (!term || visibleCards > 0 || sectionTextMatches) ? "" : "none";
   });
 
-  // Hide a vacancy section only when it has searchable application cards and none match.
-  document.querySelectorAll("section.card").forEach(function(section){
-    if(section.id === "jobs" || section.id === "apply" || section.id === "about" ||
-       section.id === "relocation-support" || section.id === "sponsored-people-counter") return;
-    const cards = Array.from(section.querySelectorAll("a.hub-apply"))
-      .map(link => link.closest(".job")).filter(Boolean);
-    if(cards.length){
-      section.style.display = cards.some(card => card.style.display !== "none") ? "" : "none";
-    }
+  // Also filter featured job cards outside the country-specific sections.
+  document.querySelectorAll("#featured-international .job").forEach(function(card){
+    if(card.querySelector(".job")) return;
+    card.style.display = (!term || card.textContent.toLowerCase().includes(term)) ? "" : "none";
   });
 });
 
