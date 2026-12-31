@@ -1358,13 +1358,32 @@ function displayJobs(jobs){
 
 document.getElementById("search").addEventListener("input",function(){
   const term = this.value.toLowerCase().trim();
+
+  // Filter database vacancies by title, company, location, description and job ID.
   const filtered = allJobs.filter(job=>
-    String(job.id).toLowerCase().includes(term) ||
-    (job.title || "").toLowerCase().includes(term) ||
-    (job.company || "").toLowerCase().includes(term) ||
-    (job.location || "").toLowerCase().includes(term)
+    [job.id, job.title, job.company, job.location, job.description, job.job_type]
+      .some(value => String(value || "").toLowerCase().includes(term))
   );
   displayJobs(filtered);
+
+  // Also search the manually featured vacancies already published in page sections.
+  document.querySelectorAll("a.hub-apply").forEach(function(applyLink){
+    const card = applyLink.closest(".job");
+    if(!card) return;
+    const matches = !term || card.textContent.toLowerCase().includes(term);
+    card.style.display = matches ? "" : "none";
+  });
+
+  // Hide a vacancy section only when it has searchable application cards and none match.
+  document.querySelectorAll("section.card").forEach(function(section){
+    if(section.id === "jobs" || section.id === "apply" || section.id === "about" ||
+       section.id === "relocation-support" || section.id === "sponsored-people-counter") return;
+    const cards = Array.from(section.querySelectorAll("a.hub-apply"))
+      .map(link => link.closest(".job")).filter(Boolean);
+    if(cards.length){
+      section.style.display = cards.some(card => card.style.display !== "none") ? "" : "none";
+    }
+  });
 });
 
 const applicationForm = document.getElementById("applicationForm");
