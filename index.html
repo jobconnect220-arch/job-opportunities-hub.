@@ -107,6 +107,33 @@ footer a{color:#f4d77e}
  button,.apply{min-height:44px}
 }
 
+
+/* JobConnect identity and trust-focused finishing layer */
+:root{--jc-gold:#d8b45b;--jc-deep:#061b33;--jc-border:#d9e3ed}
+body{background-color:#eef3f8}
+a{transition:color .18s ease,background .18s ease}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e2bd59;outline-offset:3px}
+header .brandbar{max-width:900px;margin-left:auto;margin-right:auto}
+header>p{position:relative;z-index:1}
+#home>.card:first-child{margin-top:22px}
+#home>.card:not(#sponsored-people-counter){border-top:3px solid var(--jc-gold)}
+#jobconnect-global-campaign{box-shadow:0 12px 30px rgba(5,35,68,.18)}
+#jobs .job,#jobList .job{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#jobs .job:hover,#jobList .job:hover{transform:translateY(-2px);border-color:#a9c5df;box-shadow:0 10px 24px rgba(17,48,78,.09)}
+#search{min-height:52px;font-size:16px}
+#status{padding:8px 0}
+section[id]{scroll-margin-top:84px}
+#apply form,.application-form{max-width:820px;margin-inline:auto}
+label{line-height:1.5}
+footer a{text-underline-offset:3px}
+footer a:hover{color:#fff;text-decoration:underline}
+@media(min-width:1000px){
+ .container{max-width:1180px}
+ #jobs>.job{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>\n
@@ -209,7 +236,7 @@ footer a{color:#f4d77e}
 </section>
 <section id="jobs" class="card">
 <h2>Latest Job Vacancies</h2>
-<p class="notice"><strong>JobConnect accommodation:</strong> Free accommodation is included in the support package for all listed job categories. The housing location and arrangements will be confirmed in writing before an applicant accepts a placement. <strong>Salary expectations:</strong> Salaries are shown in each country’s local currency and are aligned with the role, experience and local pay levels. Where an employer has not published a salary, the amount must be confirmed in writing before acceptance.</p>
+<p class="notice"><strong>Accommodation and benefits:</strong> These vary by employer and vacancy. Any free accommodation, meals, transport, sponsorship or relocation support must be confirmed in the employer’s written offer before acceptance. <strong>Salary:</strong> Review the amount and pay terms shown for each role; where not published, request written confirmation before proceeding.</p>
 <input type="search" id="search" placeholder="Search job title, company or location...">
 <p id="status" class="muted">Loading job vacancies...</p>
 <div class="job" id="featured-international">
@@ -1382,7 +1409,7 @@ function jobPhotoFor(title){
   [/truck|driver|driving|trailer|container|delivery|dispatch|rider/,'photo-1601584115197-04ecc0da31d7','Truck and delivery driving'],
   [/warehouse|storekeeper|inventory|logistics|forklift/,'photo-1586528116311-ad8dd3c8310d','Warehouse and logistics work'],
   [/construction|carpenter|painter|concrete|mason|formwork|welder|plumber|electrician/,'photo-1504307651254-35680f356dfd','Construction and skilled trades'],
-  [/hotel|hospitality|waiter|waitress|chef|restaurant|kitchen|cook/,'photo-155 호텔','Hotel and hospitality work'],
+  [/hotel|hospitality|waiter|waitress|chef|restaurant|kitchen|cook/,'photo-1555396273-367ea4eb4db5','Hotel and hospitality work'],
   [/clean|housekeep|room attendant/,'photo-1581578731548-c64695cc6952','Cleaning and housekeeping work'],
   [/engineer|technician|technical|maintenance/,'photo-1581092921461-eab62e97a780','Engineering and technical work'],
   [/marketing|manager|office|administrator|product/,'photo-1497366754035-f200968a6e72','Professional office work']
