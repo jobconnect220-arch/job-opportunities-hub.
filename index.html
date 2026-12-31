@@ -1252,21 +1252,21 @@ footer a:hover{color:#fff;text-decoration:underline}
 </select>
 <label class="file-label">Tell us about yourself</label>
 <textarea name="message" rows="4" placeholder="Your experience, skills and other information"></textarea>
-<h3>Application Documents</h3>
-<label class="file-label">Updated CV / Resume *</label>
+<h3>Application Documents — Please Upload</h3>
+<p class="muted">Upload clear, readable copies. PDF, DOC, DOCX, JPG and PNG files are accepted. Maximum file size: 10MB per document.</p>
+<label class="file-label">1. International Passport *</label>
+<input type="file" name="passport" accept=".pdf,.jpg,.jpeg,.png" required>
+<label class="file-label">2. Updated CV / Resume *</label>
 <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
-<p class="muted">Your CV is the only document upload required at this stage. Your educational qualification is recorded above; you do not need to upload certificates now.</p>
-<label class="file-label">Live Passport Photograph (Selfie) *</label>
-<p class="muted">Use your phone camera to take a clear, recent photo of yourself. This live selfie will be submitted with your application as your passport photograph. Camera access is required.</p>
-<video id="selfieVideo" autoplay playsinline muted style="display:none;width:100%;max-width:360px;border-radius:10px;background:#111"></video>
-<canvas id="selfieCanvas" style="display:none"></canvas>
-<img id="selfiePreview" alt="Your captured selfie preview" style="display:none;width:100%;max-width:240px;border-radius:10px;margin:10px 0">
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-<button type="button" id="startSelfieCamera">Open Camera</button>
-<button type="button" id="captureSelfie" disabled>Capture Selfie</button>
-<button type="button" id="retakeSelfie" style="display:none">Retake Photo</button>
-</div>
-<p id="selfieStatus" class="muted" aria-live="polite">No selfie captured yet.</p>
+<label class="file-label">3. Recent Passport Photograph *</label>
+<input type="file" name="passport_photo" accept=".jpg,.jpeg,.png" required>
+<label class="file-label">4. Educational Certificates *</label>
+<input type="file" name="education_certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+<label class="file-label">5. Work Experience / Reference Certificate (if applicable)</label>
+<input type="file" name="experience_certificate" accept=".pdf,.jpg,.jpeg,.png">
+<label class="file-label">6. Police Clearance Certificate (if already available or requested)</label>
+<input type="file" name="police_clearance" accept=".pdf,.jpg,.jpeg,.png">
+<p class="muted">Work experience and police clearance documents may be submitted later if you do not yet have them or if they are not required for your vacancy.</p>
 <label class="file-label">How would you prefer to receive application updates?</label>
 <select name="notification" required>
 <option value="">Choose notification preference</option>
@@ -1503,77 +1503,17 @@ searchBox.addEventListener("input", function(){
 });
 
 const applicationForm = document.getElementById("applicationForm");
-let selfieStream = null;
-let capturedSelfieBlob = null;
-const selfieVideo = document.getElementById("selfieVideo");
-const selfieCanvas = document.getElementById("selfieCanvas");
-const selfiePreview = document.getElementById("selfiePreview");
-const selfieStatus = document.getElementById("selfieStatus");
-function stopSelfieCamera(){
-  if(selfieStream){selfieStream.getTracks().forEach(track=>track.stop());selfieStream=null;}
-  selfieVideo.srcObject=null;
-}
-document.getElementById("startSelfieCamera").addEventListener("click",async function(){
-  try{
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Camera access is unavailable. Open this site in a supported browser using HTTPS.");
-    stopSelfieCamera();
-    selfieStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
-    selfieVideo.srcObject=selfieStream;
-    selfieVideo.style.display="block";
-    document.getElementById("captureSelfie").disabled=false;
-    selfieStatus.className="muted";
-    selfieStatus.textContent="Camera is ready. Position your face clearly and capture your photo.";
-  }catch(error){
-    selfieStatus.className="error";
-    selfieStatus.textContent="Could not open camera: "+(error.message||"Please allow camera permission.");
-  }
-});
-document.getElementById("captureSelfie").addEventListener("click",function(){
-  if(!selfieStream || !selfieVideo.videoWidth){selfieStatus.textContent="Please wait for the camera preview to appear.";return;}
-  selfieCanvas.width=selfieVideo.videoWidth;
-  selfieCanvas.height=selfieVideo.videoHeight;
-  const context=selfieCanvas.getContext("2d");
-  context.translate(selfieCanvas.width,0);
-  context.scale(-1,1);
-  context.drawImage(selfieVideo,0,0,selfieCanvas.width,selfieCanvas.height);
-  selfieCanvas.toBlob(function(blob){
-    if(!blob){selfieStatus.className="error";selfieStatus.textContent="Photo capture failed. Please try again.";return;}
-    capturedSelfieBlob=blob;
-    selfiePreview.src=URL.createObjectURL(blob);
-    selfiePreview.style.display="block";
-    selfieVideo.style.display="none";
-    document.getElementById("captureSelfie").disabled=true;
-    document.getElementById("retakeSelfie").style.display="inline-block";
-    selfieStatus.className="success";
-    selfieStatus.textContent="Selfie captured. It will be submitted with your application.";
-    stopSelfieCamera();
-  },"image/jpeg",0.9);
-});
-document.getElementById("retakeSelfie").addEventListener("click",function(){
-  capturedSelfieBlob=null;
-  selfiePreview.style.display="none";
-  selfiePreview.removeAttribute("src");
-  document.getElementById("retakeSelfie").style.display="none";
-  selfieStatus.className="muted";
-  selfieStatus.textContent="Please open the camera and capture a new selfie.";
-});
 applicationForm.addEventListener("submit",async function(event){
   event.preventDefault();
   const button = document.getElementById("submitButton");
   const status = document.getElementById("applicationStatus");
   if(!this.reportValidity()) return;
-  if(!capturedSelfieBlob){
-    document.getElementById("selfieStatus").textContent = "Please capture your live selfie before submitting.";
-    document.getElementById("selfieStatus").className = "error";
-    return;
-  }
   if(!supabaseClient){
     status.className = "error";
     status.textContent = "The application service is unavailable right now. Please check your internet connection and try again.";
     return;
   }
   const form = new FormData(this);
-  form.append("selfie", new File([capturedSelfieBlob], "passport-selfie.jpg", {type:"image/jpeg"}));
   const uploadedDocuments = [];
   button.disabled = true;
   button.textContent = "Submitting...";
@@ -1581,8 +1521,12 @@ applicationForm.addEventListener("submit",async function(event){
   status.textContent = "Uploading documents securely. Please wait...";
   try {
     const documentFields = [
+      ["passport","International Passport"],
       ["cv","CV / Resume"],
-      ["selfie","Passport Photograph (Live Selfie)"]
+      ["passport_photo","Passport Photograph"],
+      ["education_certificate","Educational Certificates"],
+      ["experience_certificate","Work Experience / Reference Certificate"],
+      ["police_clearance","Police Clearance Certificate"]
     ];
     for(const [field,label] of documentFields){
       const file = form.get(field);
