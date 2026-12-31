@@ -1765,7 +1765,8 @@ s0.parentNode.insertBefore(s1,s0);
     if(!card) return;
     document.querySelectorAll(".job").forEach(item => { if(item !== card) item.style.display = "none"; });
     document.querySelectorAll(".container > section, .container > .card").forEach(section => {
-      if(section.contains(card)) section.style.display = "";
+      // Keep the application form visible when a direct vacancy link is opened.
+      if(section.contains(card) || section.id === "apply") section.style.display = "";
       else if(section.id !== "jobs") section.style.display = "none";
     });
     const jobsSection = document.getElementById("jobs");
