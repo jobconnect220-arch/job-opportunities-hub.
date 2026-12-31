@@ -1714,5 +1714,90 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 \n
 
+
+<script>
+// JOBCONNECT_INDIVIDUAL_VACANCY_LINKS_V1
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get("vacancy");
+  const base = window.location.origin + window.location.pathname;
+  const slugify = value => String(value || "vacancy").normalize("NFKD").toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,72) || "vacancy";
+  const cards = () => Array.from(document.querySelectorAll(".job")).filter(card =>
+    card.querySelector(":scope > h3") &&
+    (card.querySelector(":scope > .hub-apply") ||
+     Array.from(card.querySelectorAll(":scope > p")).some(p => /^Job ID:/i.test(p.textContent.trim())))
+  );
+  function addLinks(){
+    cards().forEach(card => {
+      const heading = card.querySelector(":scope > h3");
+      if(!heading) return;
+      if(!card.dataset.jcVacancySlug){
+        const apply = card.querySelector(":scope > .hub-apply");
+        const source = (apply && apply.dataset.job) || heading.textContent.trim();
+        let slug = slugify(source);
+        const used = cards().filter(other => other !== card && other.dataset.jcVacancySlug === slug).length;
+        if(used) slug += "-" + slugify(heading.textContent).slice(0,18);
+        card.dataset.jcVacancySlug = slug;
+      }
+      const url = base + "?vacancy=" + encodeURIComponent(card.dataset.jcVacancySlug);
+      if(!card.querySelector(":scope > .jc-share-link")){
+        const wrap = document.createElement("div");
+        wrap.className = "jc-share-link";
+        wrap.style.cssText = "display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px";
+        const link = document.createElement("a");
+        link.href = url; link.className = "apply"; link.textContent = "Open this vacancy";
+        link.style.cssText = "background:#eaf2fb;color:#073b70;box-shadow:none";
+        const copy = document.createElement("button");
+        copy.type = "button"; copy.textContent = "Copy vacancy link";
+        copy.addEventListener("click", async function(){
+          try { await navigator.clipboard.writeText(url); copy.textContent = "Link copied"; }
+          catch(e) { window.prompt("Copy this vacancy link:", url); }
+        });
+        wrap.append(link,copy);
+        card.appendChild(wrap);
+      }
+    });
+    if(requested) showRequested();
+  }
+  function showRequested(){
+    const card = cards().find(item => item.dataset.jcVacancySlug === requested);
+    if(!card) return;
+    document.querySelectorAll(".job").forEach(item => { if(item !== card) item.style.display = "none"; });
+    document.querySelectorAll(".container > section, .container > .card").forEach(section => {
+      if(section.contains(card)) section.style.display = "";
+      else if(section.id !== "jobs") section.style.display = "none";
+    });
+    const jobsSection = document.getElementById("jobs");
+    if(jobsSection && !jobsSection.contains(card)) jobsSection.style.display = "none";
+    const back = document.getElementById("jc-back-to-vacancies");
+    if(back) back.style.display = "inline-flex";
+    setTimeout(()=>card.scrollIntoView({behavior:"smooth",block:"start"}),150);
+  }
+  function init(){
+    if(requested && !document.getElementById("jc-back-to-vacancies")){
+      const back = document.createElement("a");
+      back.id = "jc-back-to-vacancies"; back.className = "apply";
+      back.href = base + "#jobs"; back.textContent = "← View all vacancies";
+      back.style.cssText = "display:none;margin:18px auto;max-width:1180px";
+      const nav = document.querySelector("nav");
+      if(nav) nav.insertAdjacentElement("afterend",back);
+    }
+    addLinks();
+    const list = document.getElementById("jobList");
+    if(list && !list.dataset.jcLinkObserver){
+      list.dataset.jcLinkObserver = "yes";
+      new MutationObserver(addLinks).observe(list,{childList:true,subtree:true});
+    }
+    if(requested && !cards().some(card=>card.dataset.jcVacancySlug===requested)){
+      const listNode=document.getElementById("jobList");
+      if(listNode) new MutationObserver(()=>{addLinks();}).observe(listNode,{childList:true,subtree:true});
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
+})();
+</script>
+
 </body>
 </html>
